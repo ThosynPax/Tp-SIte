@@ -82,7 +82,8 @@ const Main = ({ theme }) => {
         .brand-link {
           color: var(--link-color);
           font-weight: 500;
-          text-decoration: none;
+          text-decoration: underline;
+          text-underline-offset: 3px;
         }
         .brand-link:hover {
           color: var(--text-color);
@@ -312,7 +313,7 @@ const Main = ({ theme }) => {
                     I'm fascinated by languages; currently learning French with plans to pick up Spanish next.
                   </li>
                   <li>
-                    A few of my favorite sitcoms to rewatch include The Marvelous Mrs. Maisel, The Fresh Prince, and Abbott Elementary.
+                    A few of my favorite sitcoms to rewatch include The Marvelous Mrs. Maisel, The Fresh Prince, Abbott Elementary, Georgie & Mandy's First Marriage, and A Different World (1987).
                   </li>
                 </ul>
               </div>
