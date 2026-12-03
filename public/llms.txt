@@ -14,7 +14,7 @@ Links:
 - Podcast: https://thosynpax.com/lab/podcast
 - Newsletter: https://thosynpax.com/lab/newsletter
 - Writing (Pax Trail): https://trail.thosynpax.com
-- Monthly Letter (Letters from Pax): https://thosynpax.substack.com/
+- Monthly Letter (Letters from Pax): https://trail.thosynpax.com/categories/Letter-from-Pax/
 - PASTE: https://www.withpaste.com/
 - Afribreath: https://afribreath.com
 - GitHub: https://github.com/thosynpax
