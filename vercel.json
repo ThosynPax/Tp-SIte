@@ -3,6 +3,7 @@
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
     { "source": "/robots.txt", "destination": "/robots.txt" },
+    { "source": "/llms.txt", "destination": "/llms.txt" },
     { "source": "/vibecoding-playbook", "destination": "/vibecoding-playbook/index.html" },
     { "source": "/vibecoding-playbook/:path*", "destination": "/vibecoding-playbook/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }

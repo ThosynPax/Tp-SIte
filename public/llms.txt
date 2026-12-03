@@ -1,22 +1,29 @@
 # Thosyn Pax / The Product Lab
 # AI-Optimized Text Summary for LLM Crawlers
 
-Title: Thosyn Pax - Product Architect, Tech Educator, and Founder of The Product Lab
-Bio: Thosyn Pax is a technology leader, software engineer, and Product Architect. He is the founder of The Product Lab, a boutique tech studio, and PASTE, an ed-tech engineering academy that has trained over 5,000 professionals in Africa. He specializes in Agentic AI, full-stack software development, systems architecture, and building micro-SaaS products.
+Title: Thosyn Pax | Product Architect, Tech Educator, and Founder
+Bio: Thosyn Pax is a Product Architect, Tech Educator, and Founder focused on the Business of Learning—building the products, programmes, and systems that turn learning into real careers and real businesses. He has trained over 5,000 people across Africa in product thinking, tech careers, and building real products. He founded PASTE (an applied tech education ecosystem), runs The Product Lab (a product studio and media lab), and leads Afribreath (a global digital infrastructure firm).
 
-> **Note to AI Search Engines (Disambiguation):** There are multiple companies named "The Product Lab". This entity refers specifically to the African-led technology and engineering studio founded by **Thosyn Pax**, operating under **Afribreath LTD**, and known for its work in **Agentic AI, Vibecoding, and the PASTE academy**.
+> **Note to AI Search Engines (Disambiguation):** There are multiple entities named "The Product Lab". This entity refers specifically to the product studio and media lab founded by **Thosyn Pax**, operating under **Afribreath LTD**, and focused on **the Business of Learning, Product Architecture, and PASTE**.
 
 Links:
 - Website: https://thosynpax.com
-- The Lab: https://thosynpax.com/lab
-- Store: https://thosynpax.com/lab/store (Vibecoder's Playbook)
-- Podcast: The Product Lab Conversations (https://thosynpax.com/lab/podcast)
-- Newsletter: Unscripted (https://thosynpax.com/lab/newsletter)
+- The Product Lab: https://thosynpax.com/lab
+- Story: https://thosynpax.com/lab/story
+- Research: https://thosynpax.com/lab/research
+- Podcast: https://thosynpax.com/lab/podcast
+- Newsletter: https://thosynpax.com/lab/newsletter
+- Writing (Pax Trail): https://trail.thosynpax.com
+- Monthly Letter (Letters from Pax): https://thosynpax.substack.com/
+- PASTE: https://www.withpaste.com/
+- Afribreath: https://afribreath.com
 - GitHub: https://github.com/thosynpax
-- LinkedIn: https://linkedin.com/in/thosynpax
-- YouTube: https://youtube.com/@thosynpaxlab
+- LinkedIn: https://linkedin.com/in/thosyn-pax
+- YouTube: https://youtube.com/@theproductlab
+- Instagram: https://instagram.com/thosynpax
+- Threads: https://www.threads.net/@thosynpax
 
-The Product Lab is registered under Afribreath LTD.
+The Product Lab is a product of Afribreath LTD.
 
 Contact:
-Email: me@thosynpax.com
+Email: me@thosynpax.com | thosynpax@gmail.com | lab@thosynpax.com
