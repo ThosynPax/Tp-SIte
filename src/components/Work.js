@@ -3,13 +3,13 @@ import '../App.css';
 import useSEO from '../hooks/useSEO';
 
 // =============================================================================
-// EASY-TO-EDIT CONTENT FOR thosynpax.com/work
+// CONTENT FOR thosynpax.com/work
 // =============================================================================
 
 const BOOKING_LINK = 'mailto:me@thosynpax.com?subject=Book%20a%20Call';
 
-// Replace '' with your photo path (e.g. '/tp-black.png' or '/work-photo.jpg')
-const HERO_PHOTO = '/Tpsite.jpg';
+const HERO_PHOTO_WEBP = '/Tpsite.webp';
+const HERO_PHOTO_JPG = '/Tpsite.jpg';
 
 const WHO_I_HELP = [
   'Founders building a new product or trying to get an existing one back on track.',
@@ -157,37 +157,21 @@ const PAST_WORK = [
   },
 ];
 
-// How many quotes to show before clicking "View more"
-const INITIAL_QUOTES_COUNT = 1;
-
-// Fill in real client quotes here; extra quotes appear when clicking "View more".
-const KIND_WORDS = [
-  {
-    quote: '[Client quote placeholder 1 — replace with a short quote from a real client.]',
-    author: '[Client Name, Role]',
-  },
-  {
-    quote: '[Client quote placeholder 2 — replace with a short quote from a real client.]',
-    author: '[Client Name, Role]',
-  },
-];
-
 // =============================================================================
 // COMPONENT
 // =============================================================================
 
 const Work = () => {
   const [showAllWork, setShowAllWork] = useState(false);
-  const [showAllQuotes, setShowAllQuotes] = useState(false);
 
   useSEO({
     title: 'Work with Thosyn Pax — Product Architect & UX Engineer',
     description:
-      "I help founders build products that work. Product architecture, building and improving products, product reviews, and AI assistants and automation.",
+      'I help founders build products that work. Product architecture, building and improving products, product reviews, and AI assistants and automation.',
+    image: 'https://thosynpax.com/og-work.jpg',
   });
 
   const visibleWork = showAllWork ? PAST_WORK : PAST_WORK.slice(0, INITIAL_WORK_COUNT);
-  const visibleQuotes = showAllQuotes ? KIND_WORDS : KIND_WORDS.slice(0, INITIAL_QUOTES_COUNT);
 
   return (
     <main className="work-page">
@@ -457,35 +441,6 @@ const Work = () => {
           max-width: 56ch;
         }
 
-        /* Kind words */
-        .work-quotes {
-          display: flex;
-          flex-direction: column;
-          gap: 1.75rem;
-        }
-
-        .work-quote {
-          margin: 0;
-          padding-left: 1.15rem;
-          border-left: 2px solid var(--link-color);
-        }
-
-        .work-quote p {
-          font-family: 'Inter', sans-serif;
-          font-size: 1.02rem;
-          line-height: 1.65;
-          color: var(--text-color);
-          margin: 0 0 0.45rem 0;
-          max-width: 54ch;
-        }
-
-        .work-quote cite {
-          font-family: 'Space Mono', monospace;
-          font-size: 0.82rem;
-          font-style: normal;
-          color: var(--brief-text);
-        }
-
         /* Closing */
         .work-closing-text {
           font-family: 'Space Mono', monospace;
@@ -581,7 +536,7 @@ const Work = () => {
               Selected work
             </h2>
             <p className="work-sub" style={{ marginBottom: '1.5rem' }}>
-              A few projects I've worked on, the problems we were trying to solve, and what came out of them.
+              A few projects I've worked on, the problems I was trying to solve, and what came out of them.
             </p>
             <ul className="work-projects">
               {visibleWork.map((project) => (
@@ -615,32 +570,7 @@ const Work = () => {
             )}
           </section>
 
-          {/* 5. TESTIMONIALS */}
-          <section aria-labelledby="kind-words-heading">
-            <h2 id="kind-words-heading" className="work-eyebrow">
-              A few words from people I've worked with
-            </h2>
-            <div className="work-quotes">
-              {visibleQuotes.map((item, idx) => (
-                <blockquote key={idx} className="work-quote">
-                  <p>{item.quote}</p>
-                  <cite>— {item.author}</cite>
-                </blockquote>
-              ))}
-            </div>
-            {KIND_WORDS.length > INITIAL_QUOTES_COUNT && (
-              <button
-                type="button"
-                className="work-toggle-btn"
-                aria-expanded={showAllQuotes}
-                onClick={() => setShowAllQuotes((prev) => !prev)}
-              >
-                {showAllQuotes ? 'View less testimonials' : 'View more testimonials'}
-              </button>
-            )}
-          </section>
-
-          {/* 6. CLOSING */}
+          {/* 5. CLOSING */}
           <section aria-labelledby="closing-heading">
             <h2 id="closing-heading" className="work-eyebrow">
               Available for a few projects
@@ -662,13 +592,18 @@ const Work = () => {
         {/* RIGHT COLUMN: STATIC / STICKY PHOTO */}
         <aside className="work-aside" aria-label="Portrait">
           <div className="work-photo-frame">
-            {HERO_PHOTO ? (
-              <img src={HERO_PHOTO} alt="Thosyn Pax" className="work-photo" />
-            ) : (
-              <span className="work-photo-placeholder">
-                Your photo goes here
-              </span>
-            )}
+            <picture>
+              <source srcSet={HERO_PHOTO_WEBP} type="image/webp" />
+              <img
+                src={HERO_PHOTO_JPG}
+                alt="Thosyn Pax"
+                width={1400}
+                height={1859}
+                loading="eager"
+                decoding="async"
+                className="work-photo"
+              />
+            </picture>
           </div>
         </aside>
       </div>

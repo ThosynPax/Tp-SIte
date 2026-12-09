@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const useSEO = ({ title, description }) => {
+const useSEO = ({ title, description, image }) => {
   useEffect(() => {
     if (title) {
       document.title = title;
@@ -31,7 +31,27 @@ const useSEO = ({ title, description }) => {
       }
       ogDesc.setAttribute('content', description);
     }
-  }, [title, description]);
+
+    if (image) {
+      let ogImage = document.querySelector('meta[property="og:image"]');
+      if (!ogImage) {
+        ogImage = document.createElement('meta');
+        ogImage.setAttribute('property', 'og:image');
+        document.head.appendChild(ogImage);
+      }
+      ogImage.setAttribute('content', image);
+
+      let twitterImage =
+        document.querySelector('meta[property="twitter:image"]') ||
+        document.querySelector('meta[name="twitter:image"]');
+      if (!twitterImage) {
+        twitterImage = document.createElement('meta');
+        twitterImage.setAttribute('property', 'twitter:image');
+        document.head.appendChild(twitterImage);
+      }
+      twitterImage.setAttribute('content', image);
+    }
+  }, [title, description, image]);
 };
 
 export default useSEO;
