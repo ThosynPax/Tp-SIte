@@ -31,7 +31,22 @@ const PageWrapper = ({ children, title, isLab = false }) => {
       ogUrlEl.setAttribute('content', canonicalUrl);
     }
 
-    // 3. Entrance Animation Trigger
+    // 3. Dynamic Favicon (The Product Lab vs Personal Site)
+    let faviconEl = document.querySelector('link[rel="icon"]');
+    if (!faviconEl) {
+      faviconEl = document.createElement('link');
+      faviconEl.setAttribute('rel', 'icon');
+      document.head.appendChild(faviconEl);
+    }
+    if (isLab) {
+      faviconEl.setAttribute('type', 'image/svg+xml');
+      faviconEl.setAttribute('href', '/favicon.svg');
+    } else {
+      faviconEl.removeAttribute('type');
+      faviconEl.setAttribute('href', '/favicon.ico');
+    }
+
+    // 4. Entrance Animation Trigger
     setIsVisible(false);
     const timer = setTimeout(() => setIsVisible(true), 30); // slight delay ensures class applies after render
 

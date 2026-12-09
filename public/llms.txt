@@ -8,6 +8,7 @@ Bio: Thosyn Pax is a Product Architect, Tech Educator, and Founder focused on th
 
 Links:
 - Website: https://thosynpax.com
+- Work with Thosyn Pax: https://thosynpax.com/work
 - The Product Lab: https://thosynpax.com/lab
 - Story: https://thosynpax.com/lab/story
 - Research: https://thosynpax.com/lab/research
