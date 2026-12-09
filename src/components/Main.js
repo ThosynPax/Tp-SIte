@@ -43,19 +43,56 @@ const Main = ({ theme }) => {
         .brief-content { margin-bottom: 2.5rem; }
         h2.roles-grid { 
           font-family: 'Space Mono', monospace;
-          font-size: 1.8rem; 
+          font-size: clamp(1.45rem, 2.5vw, 1.9rem); 
           margin-bottom: 1rem; 
-          font-weight: 600; 
-          line-height: 1.3;
+          font-weight: 700; 
+          line-height: 1.25;
+          letter-spacing: -0.02em;
           color: var(--header-color);
+        }
+        .tp-section-label {
+          display: inline-block;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.85rem;
+          font-weight: 400;
+          color: var(--link-color);
+          letter-spacing: 0.04em;
+          margin-bottom: 0.6rem;
         }
         .intro-title { 
           font-family: 'Space Mono', monospace;
-          font-size: 2rem; 
-          font-weight: 600; 
+          font-size: clamp(1.75rem, 3.2vw, 2.4rem); 
+          font-weight: 700; 
           margin-bottom: 0.75rem;
-          line-height: 1.3;
+          line-height: 1.2;
+          letter-spacing: -0.02em;
           color: var(--header-color);
+        }
+        .tp-pill-btn {
+          display: inline-block;
+          background-color: var(--text-color);
+          color: var(--bg-color);
+          padding: 0.8rem 2rem;
+          border-radius: 40px;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.95rem;
+          text-decoration: none;
+          font-weight: 600;
+          transition: opacity 0.2s ease;
+        }
+        .tp-pill-btn:hover {
+          opacity: 0.82;
+        }
+        .tp-polaroid-frame {
+          background: var(--bg-color);
+          border: 3px solid var(--text-color);
+          border-radius: 12px;
+          padding: 12px;
+          box-shadow: 5px 5px 0px var(--text-color), 0 20px 40px rgba(0, 0, 0, 0.15);
+          transform: rotate(1.5deg);
+        }
+        .tp-polaroid-frame img {
+          border-radius: 6px;
         }
         .intro p {
           font-size: 1.1rem;
@@ -174,8 +211,9 @@ const Main = ({ theme }) => {
 
               {/* INTRO */}
               <div className="brief-content">
+                <span className="tp-section-label">&#123; Thosyn Pax &#125;</span>
                 <header className="intro">
-                  <h3 className="intro-title" style={{ fontSize: "2.2rem" }}>
+                  <h3 className="intro-title">
                     Thosyn Pax | Product Architect, Tech Educator, and Founder
                   </h3>
                 </header>
@@ -194,7 +232,7 @@ const Main = ({ theme }) => {
               </div>
 
               {/* PROFILE PICTURE */}
-              <div style={{ marginTop: "3rem", textAlign: "center", marginBottom: "2.5rem" }}>
+              <div className="tp-polaroid-frame" style={{ marginTop: "3rem", textAlign: "center", marginBottom: "2.5rem" }}>
                 {/* Skeleton shown while image loads */}
                 {!imgLoaded && (
                   <div
@@ -226,6 +264,7 @@ const Main = ({ theme }) => {
 
               {/* TEACHING & FACILITATION */}
               <div style={{ marginTop: "3.5rem" }}>
+                <span className="tp-section-label">&#123; Teaching &amp; Facilitation &#125;</span>
                 <h2 className="roles-grid">Teaching & Facilitation</h2>
                 <p className="styled-p" style={{ marginTop: "0.75rem" }}>
                   I have been teaching practical tech skills since 2022. What I care about is making sure people leave the room with actionable capability—not just theory. Whether working with founders, engineering teams, or students, my sessions focus on practical execution, clarity, and sustainable technical decisions.
@@ -237,6 +276,7 @@ const Main = ({ theme }) => {
 
               {/* RECENT ROLES & IMPACT */}
               <div style={{ marginTop: "4rem" }}>
+                <span className="tp-section-label">&#123; Recent Roles &amp; Impact &#125;</span>
                 <h2 className="roles-grid">Recent Roles & Impact</h2>
                 <ul>
                   <li>
@@ -262,18 +302,20 @@ const Main = ({ theme }) => {
 
               {/* THE LAB */}
               <div style={{ marginTop: "4rem" }}>
+                <span className="tp-section-label">&#123; The Lab &#125;</span>
                 <h2 className="roles-grid">The Lab</h2>
 
                 <p className="styled-p" style={{ marginTop: "1rem" }}>
                   Welcome to <strong>The Product Lab</strong>. I'm documenting the journey of building learning products, high-scale tech systems and global careers: the Business of Learning, in public.
                 </p>
                 <p style={{ marginTop: "1.5rem" }}>
-                  <Link to="/lab" className="project-link">Enter The Lab →</Link>
+                  <Link to="/lab" className="tp-pill-btn">Enter The Lab →</Link>
                 </p>
               </div>
 
               {/* WRITING */}
               <div className="brief-content">
+                <span className="tp-section-label">&#123; Writing &#125;</span>
                 <h2 className="roles-grid">Writing</h2>
 
                 <p className="styled-p">
@@ -286,6 +328,7 @@ const Main = ({ theme }) => {
 
               {/* PUBLICATIONS */}
               <div className="brief-content">
+                <span className="tp-section-label">&#123; Publications &#125;</span>
                 <h2 className="roles-grid">Publications</h2>
 
                 <ul>
@@ -306,6 +349,7 @@ const Main = ({ theme }) => {
 
               {/* MISC */}
               <div className="brief-content">
+                <span className="tp-section-label">&#123; Misc &#125;</span>
                 <h2 className="roles-grid">Misc</h2>
 
                 <ul>
@@ -320,6 +364,7 @@ const Main = ({ theme }) => {
 
               {/* CONTACT */}
               <div className="brief-content">
+                <span className="tp-section-label">&#123; Contact &#125;</span>
                 <h2 className="roles-grid">Contact</h2>
 
                 <p className="styled-p">

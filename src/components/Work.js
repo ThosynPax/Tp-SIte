@@ -65,14 +65,14 @@ const PAST_WORK = [
     tags: 'News Platform · Email Service Platform',
     result:
       'Built a news publication platform and an email service platform, bringing both products to life as functional digital experiences.',
-    link: 'http://inmail.ng/',
+    link: 'https://inmail.ng/',
   },
   {
     name: 'Confi Initiative',
     tags: 'Website Design & Development',
     result:
       'Designed and built a website for Confi Initiative, giving the organization an online presence to communicate its work and connect with its audience.',
-    link: 'http://confiinitiative.com/',
+    link: '',
   },
   {
     name: 'Mother Nature',
@@ -107,7 +107,7 @@ const PAST_WORK = [
     tags: 'Real Estate · Web Development',
     result:
       'Built a real estate listing website, providing a platform for showcasing properties and helping users explore available houses.',
-    link: 'http://housesforsale.com.ng/',
+    link: 'https://housesforsale.com.ng/',
   },
   {
     name: 'TekLearn',
@@ -204,13 +204,25 @@ const Work = () => {
         .work-photo-frame {
           width: 100%;
           max-width: 320px;
-          aspect-ratio: 4 / 5;
-          border-radius: 10px;
+          aspect-ratio: 1400 / 1859;
+          border-radius: 12px;
+          padding: 12px;
+          border: 3px solid var(--text-color);
+          box-shadow: 5px 5px 0px var(--text-color), 0 20px 40px rgba(0, 0, 0, 0.15);
+          transform: rotate(2.5deg);
           overflow: hidden;
-          background: var(--card-bg);
+          background: var(--bg-color);
           display: flex;
           align-items: center;
           justify-content: center;
+        }
+
+        .work-photo-frame picture {
+          width: 100%;
+          height: 100%;
+          display: block;
+          border-radius: 8px;
+          overflow: hidden;
         }
 
         .work-photo {
@@ -238,11 +250,10 @@ const Work = () => {
 
         .work-eyebrow {
           font-family: 'Space Mono', monospace;
-          font-size: 0.78rem;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.12em;
+          font-size: 0.85rem;
+          font-weight: 400;
           color: var(--link-color);
+          letter-spacing: 0.04em;
           margin: 0 0 1.1rem 0;
         }
 
@@ -282,14 +293,14 @@ const Work = () => {
 
         .work-btn {
           display: inline-block;
-          padding: 0.75rem 1.35rem;
-          background-color: var(--link-color);
+          padding: 0.85rem 2rem;
+          background-color: var(--text-color);
           color: var(--bg-color);
-          border: 1px solid var(--link-color);
-          border-radius: 6px;
+          border: 1px solid var(--text-color);
+          border-radius: 40px;
           font-family: 'Space Mono', monospace;
-          font-size: 0.9rem;
-          font-weight: 700;
+          font-size: 0.92rem;
+          font-weight: 600;
           text-decoration: none;
           transition: opacity 0.2s ease, transform 0.2s ease;
         }
@@ -506,7 +517,7 @@ const Work = () => {
           {/* 2. WHO I WORK WITH */}
           <section aria-labelledby="who-i-help-heading">
             <h2 id="who-i-help-heading" className="work-eyebrow">
-              Who I work with
+              &#123; Who I work with &#125;
             </h2>
             <ul className="work-bullets">
               {WHO_I_HELP.map((item) => (
@@ -518,7 +529,7 @@ const Work = () => {
           {/* 3. WHAT I CAN HELP WITH */}
           <section aria-labelledby="how-i-help-heading">
             <h2 id="how-i-help-heading" className="work-eyebrow">
-              What I can help with
+              &#123; What I can help with &#125;
             </h2>
             <div className="work-help-list">
               {HOW_I_HELP.map((item) => (
@@ -533,7 +544,7 @@ const Work = () => {
           {/* 4. SELECTED WORK */}
           <section aria-labelledby="past-work-heading">
             <h2 id="past-work-heading" className="work-eyebrow">
-              Selected work
+              &#123; Selected work &#125;
             </h2>
             <p className="work-sub" style={{ marginBottom: '1.5rem' }}>
               A few projects I've worked on, the problems I was trying to solve, and what came out of them.
@@ -573,7 +584,7 @@ const Work = () => {
           {/* 5. CLOSING */}
           <section aria-labelledby="closing-heading">
             <h2 id="closing-heading" className="work-eyebrow">
-              Available for a few projects
+              &#123; Available for a few projects &#125;
             </h2>
             <p className="work-sub" style={{ marginBottom: '0.85rem' }}>
               I'm focused on my work at PASTE, but I still take on a small number of projects when there's a good fit.
