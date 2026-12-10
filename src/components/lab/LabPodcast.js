@@ -18,7 +18,7 @@ const LabPodcast = () => {
       name: 'Apple Podcasts',
       tag: 'Audio Series',
       desc: 'Subscribe, leave a review, and get new episodes delivered automatically every Sunday.',
-      url: 'https://podcasts.apple.com/podcast/the-product-lab-conversations',
+      url: 'https://podcasts.apple.com/ng/podcast/the-product-lab-conversations/id1845675897',
       icon: 'fab fa-apple',
       color: '#A259FF'
     },
@@ -225,7 +225,7 @@ const LabPodcast = () => {
 
           <div className="hektor-platforms-grid">
             {platforms.map((platform) => (
-              <a 
+              <a
                 key={platform.id}
                 href={platform.url}
                 target="_blank"
@@ -237,10 +237,10 @@ const LabPodcast = () => {
                     <i className={platform.icon}></i>
                   </div>
                 </div>
-                
+
                 <h3 className="hektor-platform-name">{platform.name}</h3>
                 <p className="hektor-platform-desc">{platform.desc}</p>
-                
+
                 <div className="hektor-platform-action">
                   <span>Listen Now</span>
                   <div className="hektor-platform-arrow">
@@ -270,37 +270,37 @@ const LabPodcast = () => {
 
           <div className="hektor-guests-grid">
             {guests.map((guest, idx) => (
-              <div 
-                key={guest.id} 
+              <div
+                key={guest.id}
                 className={`hektor-guest-card ${idx % 2 === 0 ? 'tilt-left' : 'tilt-right'}`}
               >
                 <div className="hektor-guest-img-wrap">
-                  <img 
-                    src={guest.image} 
-                    alt={guest.name} 
-                    className="hektor-guest-img" 
+                  <img
+                    src={guest.image}
+                    alt={guest.name}
+                    className="hektor-guest-img"
                     loading="lazy"
                   />
                   <div className="hektor-guest-badge">
                     <i className="fas fa-microphone-alt"></i> Guest
                   </div>
                 </div>
-                
+
                 <div className="hektor-guest-body">
                   <h3 className="hektor-guest-name">{guest.name}</h3>
                   <div className="hektor-guest-role">
                     {guest.role} <span className="role-sep">&bull;</span> <span className="guest-company">{guest.company}</span>
                   </div>
-                  
+
                   <div className="hektor-guest-ep-box">
                     <i className="fas fa-headphones"></i>
                     <span>{guest.episode}</span>
                   </div>
 
-                  <a 
-                    href={guest.url} 
-                    target={guest.url.startsWith('#') ? "_self" : "_blank"} 
-                    rel="noopener noreferrer" 
+                  <a
+                    href={guest.url}
+                    target={guest.url.startsWith('#') ? "_self" : "_blank"}
+                    rel="noopener noreferrer"
                     className="hektor-guest-btn"
                     onClick={(e) => {
                       if (guest.url.startsWith('#')) {
@@ -334,21 +334,21 @@ const LabPodcast = () => {
                   Recent on<br />YouTube
                 </h2>
               </div>
-              
+
               <div className="hektor-yt-controls-wrap">
-                <a 
-                  href="https://www.youtube.com/@thosynpaxlab/videos" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
+                <a
+                  href="https://www.youtube.com/@thosynpaxlab/videos"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hektor-yt-channel-btn"
                 >
                   <i className="fab fa-youtube"></i> Visit Channel
                 </a>
-                
+
                 <div className="hektor-carousel-nav">
-                  <button 
-                    onClick={prevSlide} 
-                    aria-label="Previous Slide" 
+                  <button
+                    onClick={prevSlide}
+                    aria-label="Previous Slide"
                     className="hektor-nav-btn"
                   >
                     <i className="fas fa-arrow-left"></i>
@@ -356,9 +356,9 @@ const LabPodcast = () => {
                   <span className="hektor-nav-count">
                     {carouselIndex + 1} / {youtubeEpisodes.length}
                   </span>
-                  <button 
-                    onClick={nextSlide} 
-                    aria-label="Next Slide" 
+                  <button
+                    onClick={nextSlide}
+                    aria-label="Next Slide"
                     className="hektor-nav-btn"
                   >
                     <i className="fas fa-arrow-right"></i>
@@ -368,14 +368,14 @@ const LabPodcast = () => {
             </div>
 
             {/* Boxed Carousel Track */}
-            <div 
+            <div
               className="hektor-carousel-outer"
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
             >
-              <div 
-                className="hektor-carousel-track" 
+              <div
+                className="hektor-carousel-track"
                 ref={carouselTrackRef}
                 style={{
                   transform: `translateX(-${carouselIndex * 100}%)`,
@@ -386,16 +386,16 @@ const LabPodcast = () => {
                   <div key={ep.id} className="hektor-carousel-slide">
                     <div className="hektor-yt-card">
                       <div className="hektor-yt-card-media">
-                        <img 
-                          src={ep.image} 
-                          alt={ep.title} 
-                          className="hektor-yt-thumb" 
+                        <img
+                          src={ep.image}
+                          alt={ep.title}
+                          className="hektor-yt-thumb"
                           loading="lazy"
                         />
                         <div className="hektor-yt-play-overlay">
-                          <a 
-                            href={ep.url} 
-                            target="_blank" 
+                          <a
+                            href={ep.url}
+                            target="_blank"
                             rel="noopener noreferrer"
                             className="hektor-yt-play-btn"
                             aria-label={`Watch ${ep.title}`}
@@ -415,12 +415,12 @@ const LabPodcast = () => {
                         <span className="hektor-yt-status-badge">{ep.date}</span>
                         <h3 className="hektor-yt-title">{ep.title}</h3>
                         <p className="hektor-yt-desc">{ep.desc}</p>
-                        
+
                         <div className="hektor-yt-footer">
-                          <a 
-                            href={ep.url} 
-                            target="_blank" 
-                            rel="noopener noreferrer" 
+                          <a
+                            href={ep.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="hektor-yt-watch-link"
                           >
                             Watch on YouTube <i className="fas fa-arrow-right"></i>
@@ -436,8 +436,8 @@ const LabPodcast = () => {
             {/* Carousel dots */}
             <div className="hektor-carousel-dots">
               {youtubeEpisodes.map((_, i) => (
-                <button 
-                  key={i} 
+                <button
+                  key={i}
                   className={`hektor-dot ${i === carouselIndex ? 'active' : ''}`}
                   onClick={() => setCarouselIndex(i)}
                   aria-label={`Go to slide ${i + 1}`}
