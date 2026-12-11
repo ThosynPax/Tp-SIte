@@ -8,6 +8,8 @@
     { "source": "/work/", "destination": "/work/index.html" },
     { "source": "/vibecoding-playbook", "destination": "/vibecoding-playbook/index.html" },
     { "source": "/vibecoding-playbook/:path*", "destination": "/vibecoding-playbook/:path*" },
+    { "source": "/unstill-soul", "destination": "https://muse-delta-sooty.vercel.app/unstill-soul" },
+    { "source": "/unstill-soul/:path*", "destination": "https://muse-delta-sooty.vercel.app/unstill-soul/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "redirects": [
