@@ -324,6 +324,9 @@ const Main = ({ theme }) => {
                 <p className="styled-p" style={{ marginTop: "1rem" }}>
                   I also write <a href="https://trail.thosynpax.com/categories/Letter-from-Pax/" target="_blank" rel="noopener noreferrer" className="brand-link">Letters from Pax</a> once a month, sharing what I'm working on and figuring out as I go.
                 </p>
+                <p className="styled-p" style={{ marginTop: "1rem" }}>
+                  The <a href="https://thosynpax.com/unstill-soul" target="_blank" rel="noopener noreferrer" className="brand-link">Unstill Soul 🌿</a> is where I write down the thoughts that come to me at random.
+                </p>
               </div>
 
               {/* PUBLICATIONS */}
