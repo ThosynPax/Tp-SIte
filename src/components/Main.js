@@ -308,6 +308,9 @@ const Main = ({ theme }) => {
                 <p className="styled-p" style={{ marginTop: "1rem" }}>
                   Welcome to <strong>The Product Lab</strong>. I'm documenting the journey of building learning products, high-scale tech systems and global careers: the Business of Learning, in public.
                 </p>
+                <p className="styled-p" style={{ marginTop: "1rem" }}>
+                  Through The Product Lab, I'm studying venture capital and exploring how early-stage founders turn customer evidence into a case for funding.
+                </p>
                 <p style={{ marginTop: "1.5rem" }}>
                   <Link to="/lab" className="tp-pill-btn">Enter The Lab →</Link>
                 </p>

@@ -214,6 +214,29 @@ const Lab = ({ theme }) => {
         </div>
       </section>
 
+      {/* ── Before the Raise Section ── */}
+      <section className="lab-why-section" style={{ paddingTop: '0' }}>
+        <div className="lab-why-left">
+          <span className="lab-hero-label">&#123; Before the Raise &#125;</span>
+          <h2 className="lab-why-headline">
+            Before the Raise
+          </h2>
+        </div>
+        <div className="lab-why-right">
+          <p className="lab-why-text">
+            We're exploring what founders need before they raise: a clear milestone, evidence customers want the product, and a case for what funding would help them do next.
+          </p>
+          <a
+            href="https://remake.thosynpax.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="lab-why-btn"
+          >
+            Grants &amp; Accelerators (ReMake) ↗
+          </a>
+        </div>
+      </section>
+
       {/* ── Marquee Section ── */}
       <section className="lab-marquee-section">
         <div className="lab-marquee-track left-to-right">
