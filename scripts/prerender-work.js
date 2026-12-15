@@ -19,10 +19,10 @@ const ROUTES = [
     image: 'https://thosynpax.com/og-work.jpg',
   },
   {
-    routeDir: 'shop',
-    title: 'Shop | Thosyn Pax',
-    description: 'Shop by Thosyn Pax. Coming soon.',
-    url: 'https://thosynpax.com/shop',
+    routeDir: 'books',
+    title: 'Books | Thosyn Pax',
+    description: 'Books by Thosyn Pax. Coming soon.',
+    url: 'https://thosynpax.com/books',
     image: 'https://thosynpax.com/tp-light.png',
   },
 ];
