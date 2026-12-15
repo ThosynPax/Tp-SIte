@@ -384,8 +384,8 @@ const Main = ({ theme }) => {
             </section>
           </div>
         </div>
-      </div>
-    </main>
+      </div >
+    </main >
   );
 };
 

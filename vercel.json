@@ -6,6 +6,8 @@
     { "source": "/llms.txt", "destination": "/llms.txt" },
     { "source": "/work", "destination": "/work/index.html" },
     { "source": "/work/", "destination": "/work/index.html" },
+    { "source": "/shop", "destination": "/shop/index.html" },
+    { "source": "/shop/", "destination": "/shop/index.html" },
     { "source": "/vibecoding-playbook", "destination": "/vibecoding-playbook/index.html" },
     { "source": "/vibecoding-playbook/:path*", "destination": "/vibecoding-playbook/:path*" },
     { "source": "/unstill-soul", "destination": "https://muse-delta-sooty.vercel.app/unstill-soul" },

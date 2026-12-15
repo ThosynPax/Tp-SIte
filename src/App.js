@@ -7,6 +7,7 @@ import LabHeader from './components/LabHeader';
 import LabFooter from './components/LabFooter';
 import Link from './components/Links';
 import Work from './components/Work';
+import Shop from './components/Shop';
 import Lab from './components/Lab';
 import Resources from './components/Resources';
 import LabStory from './components/lab/LabStory';
@@ -74,6 +75,7 @@ const App = () => {
           <Routes>
             <Route path="/" element={<PageWrapper title="Home"><Main theme={theme} /></PageWrapper>} />
             <Route path="/work" element={<PageWrapper title="Work"><Work theme={theme} /></PageWrapper>} />
+            <Route path="/shop" element={<PageWrapper title="Shop"><Shop theme={theme} /></PageWrapper>} />
             <Route path="/lab" element={<PageWrapper title="The Lab" isLab={true}><Lab theme={theme} /></PageWrapper>} />
             <Route path="/lab/story" element={<PageWrapper title="Story" isLab={true}><LabStory theme={theme} /></PageWrapper>} />
             <Route path="/lab/store" element={<PageWrapper title="Store" isLab={true}><LabStore theme={theme} /></PageWrapper>} />
