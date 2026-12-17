@@ -17,6 +17,7 @@ import LabNewsletter from './components/lab/LabNewsletter';
 import LabMagazine from './components/lab/LabMagazine';
 import LabResources from './components/lab/LabResources';
 import LabResearch from './components/lab/LabResearch';
+import LabResearchArticle from './components/lab/LabResearchArticle';
 import LabPrivacy from './components/lab/LabPrivacy';
 import PageWrapper from './components/PageWrapper';
 import NotFound from './components/NotFound';
@@ -84,6 +85,7 @@ const App = () => {
             <Route path="/lab/magazine" element={<PageWrapper title="Magazine" isLab={true}><LabMagazine theme={theme} /></PageWrapper>} />
             <Route path="/lab/resources" element={<PageWrapper title="Lab Resources" isLab={true}><LabResources theme={theme} /></PageWrapper>} />
             <Route path="/lab/research" element={<PageWrapper title="Research" isLab={true}><LabResearch theme={theme} /></PageWrapper>} />
+            <Route path="/lab/research/:slug" element={<PageWrapper title="Research" isLab={true}><LabResearchArticle theme={theme} /></PageWrapper>} />
             <Route path="/lab/privacy" element={<PageWrapper title="Privacy Policy" isLab={true}><LabPrivacy theme={theme} /></PageWrapper>} />
             <Route path="/resources" element={<PageWrapper title="Resources"><Resources theme={theme} /></PageWrapper>} />
             <Route path="/links" element={<PageWrapper title="Links"><Link /></PageWrapper>} />

@@ -3,6 +3,14 @@ const path = require('path');
 
 const buildDir = path.join(__dirname, '..', 'build');
 const indexHtmlPath = path.join(buildDir, 'index.html');
+const generatedResearchPath = path.join(
+  __dirname,
+  '..',
+  'src',
+  'components',
+  'lab',
+  'researchPosts.generated.json'
+);
 
 if (!fs.existsSync(indexHtmlPath)) {
   console.error('build/index.html not found. Run react-scripts build first.');
@@ -26,6 +34,21 @@ const ROUTES = [
     image: 'https://thosynpax.com/tp-light.png',
   },
 ];
+
+if (fs.existsSync(generatedResearchPath)) {
+  const articles = JSON.parse(fs.readFileSync(generatedResearchPath, 'utf8'));
+  for (const post of articles) {
+    ROUTES.push({
+      routeDir: path.join('lab', 'research', post.slug),
+      title: `${post.title} | The Product Lab Research`,
+      description: post.summary || 'Research note from The Product Lab.',
+      url: `https://thosynpax.com/lab/research/${post.slug}`,
+      image: post.featuredImage
+        ? `https://thosynpax.com${post.featuredImage}`
+        : 'https://thosynpax.com/tp-light.png',
+    });
+  }
+}
 
 const replaceTagAttr = (source, selectorRegex, attr, value) => {
   return source.replace(selectorRegex, (match) => {
@@ -62,5 +85,6 @@ for (const route of ROUTES) {
   const outHtmlPath = path.join(outDir, 'index.html');
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(outHtmlPath, html, 'utf8');
-  console.log(`Generated prerendered HTML for /${route.routeDir} at build/${route.routeDir}/index.html`);
+  const displayRoute = route.routeDir.replace(/\\/g, '/');
+  console.log(`Generated prerendered HTML for /${displayRoute} at build/${displayRoute}/index.html`);
 }
