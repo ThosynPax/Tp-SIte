@@ -1,14 +1,21 @@
 import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import '../../App.css';
+import useSEO from '../../hooks/useSEO';
 import { RESEARCH_ITEMS, RESEARCH_TRACKS } from './researchItems';
 
 const LabResearch = () => {
+  useSEO({
+    title: 'Research | The Product Lab by Thosyn Pax',
+    description:
+      'Original research notes and video breakdowns from The Product Lab Research Division on VC, AR and VR, and Holograms from an African and emerging-market perspective.',
+  });
   const [activeTrack, setActiveTrack] = useState('All');
   const [emailInput, setEmailInput] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const tabRefs = useRef([]);
 
+  const hasItems = RESEARCH_ITEMS.length > 0;
   const filteredItems =
     activeTrack === 'All'
       ? RESEARCH_ITEMS
@@ -357,6 +364,12 @@ const LabResearch = () => {
           .research-card {
             padding: 1.35rem;
           }
+          .research-collage-wrap {
+            max-width: 100%;
+            overflow: hidden;
+            transform: scale(0.86);
+            transform-origin: center center;
+          }
         }
       `}</style>
 
@@ -404,7 +417,9 @@ const LabResearch = () => {
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
               >
                 <span>{track}</span>
-                <span className="research-sidebar-count">· {getTrackCount(track)}</span>
+                {hasItems && (
+                  <span className="research-sidebar-count">· {getTrackCount(track)}</span>
+                )}
               </button>
             ))}
           </div>
@@ -461,43 +476,54 @@ const LabResearch = () => {
           {/* Filtered Card Grid */}
           <div role="tabpanel" aria-label={`${activeTrack} research items`}>
             <h2 className="research-section-heading" aria-live="polite">
-              <span>{activeTrack === 'All' ? 'All Research' : activeTrack} · {filteredItems.length}</span>
+              <span>
+                {activeTrack === 'All' ? 'All Research' : activeTrack}
+                {hasItems ? ` · ${filteredItems.length}` : ''}
+              </span>
             </h2>
 
-            <div className="research-grid">
-              {filteredItems.map((item) => {
-                const thumb = item.featuredImage || item.thumbnail;
-                return (
-                  <article key={item.id} id={item.id} className="research-card">
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                      {thumb && (
-                        <div className="research-card-thumb">
-                          <img src={thumb} alt={item.title} loading="lazy" />
-                          {item.type === 'video' && (
-                            <span className="research-video-badge" aria-hidden="true">
-                              <i className="fas fa-play"></i>
-                            </span>
-                          )}
-                        </div>
-                      )}
+            {filteredItems.length > 0 ? (
+              <div className="research-grid">
+                {filteredItems.map((item) => {
+                  const thumb = item.featuredImage || item.thumbnail;
+                  return (
+                    <article key={item.id} id={item.id} className="research-card">
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                        {thumb && (
+                          <div className="research-card-thumb">
+                            <img src={thumb} alt={item.title} loading="lazy" />
+                            {item.type === 'video' && (
+                              <span className="research-video-badge" aria-hidden="true">
+                                <i className="fas fa-play"></i>
+                              </span>
+                            )}
+                          </div>
+                        )}
 
-                      <div className="research-meta-row">
-                        <span className="research-pill">{item.type === 'video' ? 'Video' : 'Article'}</span>
-                        <span className="research-pill">{item.track}</span>
-                        <span>{item.date}</span>
+                        <div className="research-meta-row">
+                          <span className="research-pill">{item.type === 'video' ? 'Video' : 'Article'}</span>
+                          <span className="research-pill">{item.track}</span>
+                          <span>{item.date}</span>
+                        </div>
+
+                        <h3 className="research-card-title">{item.title}</h3>
+                        <p className="research-card-summary">{item.summary}</p>
                       </div>
 
-                      <h3 className="research-card-title">{item.title}</h3>
-                      <p className="research-card-summary">{item.summary}</p>
-                    </div>
-
-                    <div className="research-card-footer">
-                      {renderItemAction(item, false)}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+                      <div className="research-card-footer">
+                        {renderItemAction(item, false)}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <p style={{ margin: '0.5rem 0 0 0', fontSize: '1rem', lineHeight: 1.7, color: '#444' }}>
+                {hasItems
+                  ? `No research notes or videos in ${activeTrack} yet.`
+                  : 'Research notes and videos are coming soon. Subscribe below to be notified when the first note drops.'}
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -533,7 +559,7 @@ const LabResearch = () => {
       </section>
 
       {/* ── SECTION 5: THE LAB IS OPEN ── */}
-      <section className="story-intro-section" style={{ paddingBottom: '8rem', borderBottom: 'none' }}>
+      <section className="story-intro-section" style={{ paddingBottom: '8rem', borderBottom: 'none', overflowX: 'hidden' }}>
         <div className="story-intro-container" style={{ alignItems: 'center' }}>
           <div className="story-intro-left">
             <span className="mag-badge-label light" style={{ display: 'block', marginBottom: '1.5rem', color: '#555', fontFamily: "'Space Mono', monospace" }}>
@@ -545,12 +571,12 @@ const LabResearch = () => {
             <p className="story-intro-desc" style={{ marginBottom: '2.5rem', fontSize: '1.15rem', maxWidth: '500px' }}>
               We are looking for builders, educators, and researchers who want to contribute original thinking to these three focus areas. If that is you, reach out.
             </p>
-            <Link to="/contact" className="store-btn-primary" style={{ display: 'inline-flex', alignItems: 'center', padding: '1rem 2.5rem', backgroundColor: '#111', color: '#fff', textDecoration: 'none', borderRadius: '50px', fontWeight: 'bold', fontSize: '1rem', width: 'max-content' }}>
+            <a href="mailto:lab@thosynpax.com,thosynpax@gmail.com" className="store-btn-primary" style={{ display: 'inline-flex', alignItems: 'center', padding: '1rem 2.5rem', backgroundColor: '#111', color: '#fff', textDecoration: 'none', borderRadius: '50px', fontWeight: 'bold', fontSize: '1rem', width: 'max-content' }}>
               <span>Join the Research Division</span>
               <span className="store-btn-arrow" style={{ marginLeft: '10px' }}>&#x2197;</span>
-            </Link>
+            </a>
           </div>
-          <div className="story-intro-right" style={{ justifyContent: 'center', position: 'relative', height: '450px', display: 'flex', alignItems: 'center' }}>
+          <div className="story-intro-right research-collage-wrap" style={{ justifyContent: 'center', position: 'relative', height: '450px', display: 'flex', alignItems: 'center' }}>
 
             {/* Card 1 (Back left) */}
             <div style={{ position: 'absolute', width: '320px', height: '400px', backgroundColor: '#f3f2ef', borderRadius: '16px', border: '2px solid #111', transform: 'rotate(-10deg) translateX(-15px)', zIndex: 1, padding: '0.75rem', display: 'flex', flexDirection: 'column', boxShadow: '0 10px 30px rgba(0,0,0,0.05)' }}>

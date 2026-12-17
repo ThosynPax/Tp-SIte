@@ -33,11 +33,20 @@ const ROUTES = [
     url: 'https://thosynpax.com/books',
     image: 'https://thosynpax.com/tp-light.png',
   },
+  {
+    routeDir: path.join('lab', 'research'),
+    title: 'Research | The Product Lab by Thosyn Pax',
+    description:
+      'Original research notes and video breakdowns from The Product Lab Research Division on VC, AR and VR, and Holograms from an African and emerging-market perspective.',
+    url: 'https://thosynpax.com/lab/research',
+    image: 'https://thosynpax.com/tp-light.png',
+  },
 ];
 
+let generatedArticles = [];
 if (fs.existsSync(generatedResearchPath)) {
-  const articles = JSON.parse(fs.readFileSync(generatedResearchPath, 'utf8'));
-  for (const post of articles) {
+  generatedArticles = JSON.parse(fs.readFileSync(generatedResearchPath, 'utf8'));
+  for (const post of generatedArticles) {
     ROUTES.push({
       routeDir: path.join('lab', 'research', post.slug),
       title: `${post.title} | The Product Lab Research`,
@@ -87,4 +96,22 @@ for (const route of ROUTES) {
   fs.writeFileSync(outHtmlPath, html, 'utf8');
   const displayRoute = route.routeDir.replace(/\\/g, '/');
   console.log(`Generated prerendered HTML for /${displayRoute} at build/${displayRoute}/index.html`);
+}
+
+// Automatically append generated research article URLs to build/sitemap.xml
+const buildSitemapPath = path.join(buildDir, 'sitemap.xml');
+if (generatedArticles.length > 0 && fs.existsSync(buildSitemapPath)) {
+  let sitemapXml = fs.readFileSync(buildSitemapPath, 'utf8');
+  const articleEntries = generatedArticles
+    .filter((post) => !sitemapXml.includes(`https://thosynpax.com/lab/research/${post.slug}`))
+    .map(
+      (post) =>
+        `  <url>\n    <loc>https://thosynpax.com/lab/research/${post.slug}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`
+    )
+    .join('\n');
+  if (articleEntries) {
+    sitemapXml = sitemapXml.replace('</urlset>', `${articleEntries}\n</urlset>`);
+    fs.writeFileSync(buildSitemapPath, sitemapXml, 'utf8');
+    console.log(`Added ${generatedArticles.length} research article URL(s) to build/sitemap.xml`);
+  }
 }

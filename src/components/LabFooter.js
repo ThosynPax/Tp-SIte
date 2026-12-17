@@ -27,7 +27,7 @@ const LabFooter = () => {
             <h4>Sitemap</h4>
             <Link to="/">Home</Link>
             <Link to="/lab">The Lab</Link>
-            <Link to="/about">About Us</Link>
+            <Link to="/lab/story">About Us</Link>
           </div>
           
           <div className="footer-col contact-col">
@@ -49,7 +49,7 @@ const LabFooter = () => {
         </div>
 
         <div className="footer-socials">
-          <a href="https://youtube.com/@theproductlab" target="_blank" rel="noopener noreferrer" title="YouTube"><i className="fab fa-youtube"></i></a>
+          <a href="https://www.youtube.com/@thosynpaxlab" target="_blank" rel="noopener noreferrer" title="YouTube"><i className="fab fa-youtube"></i></a>
           <a href="https://instagram.com/thosynpax" target="_blank" rel="noopener noreferrer" title="Instagram"><i className="fab fa-instagram"></i></a>
           <a href="https://linkedin.com/in/thosyn-pax" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i className="fab fa-linkedin-in"></i></a>
         </div>
