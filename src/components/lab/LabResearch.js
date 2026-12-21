@@ -11,8 +11,6 @@ const LabResearch = () => {
       'Original research notes and video breakdowns from The Product Lab Research Division on VC, AR and VR, and Holograms from an African and emerging-market perspective.',
   });
   const [activeTrack, setActiveTrack] = useState('All');
-  const [emailInput, setEmailInput] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
   const tabRefs = useRef([]);
 
   const hasItems = RESEARCH_ITEMS.length > 0;
@@ -28,14 +26,6 @@ const LabResearch = () => {
     track === 'All'
       ? RESEARCH_ITEMS.length
       : RESEARCH_ITEMS.filter((item) => item.track === track).length;
-
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    if (emailInput.trim()) {
-      setSubscribed(true);
-      setEmailInput('');
-    }
-  };
 
   const handleTabKeyDown = (e, idx) => {
     let nextIdx = null;
@@ -521,40 +511,10 @@ const LabResearch = () => {
               <p style={{ margin: '0.5rem 0 0 0', fontSize: '1rem', lineHeight: 1.7, color: '#444' }}>
                 {hasItems
                   ? `No research notes or videos in ${activeTrack} yet.`
-                  : 'Research notes and videos are coming soon. Subscribe below to be notified when the first note drops.'}
+                  : 'Research notes and videos are coming soon.'}
               </p>
             )}
           </div>
-        </div>
-      </section>
-
-      {/* Newsletter underneath */}
-      <section style={{ width: '100%', overflow: 'hidden', paddingBottom: '6rem' }}>
-        <div style={{ width: '110vw', marginLeft: '-5vw', height: '1.5px', backgroundColor: '#111', transform: 'rotate(-0.2deg)', marginBottom: '4rem' }}></div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: '100%', maxWidth: '1350px', margin: '0 auto', textAlign: 'center', padding: '0 5%' }}>
-          <p style={{ fontSize: '1.15rem', color: '#111', marginBottom: '1.5rem', fontWeight: 'bold', fontFamily: "'Space Mono', monospace" }}>
-            Next research note dropping soon. Subscribe to be notified.
-          </p>
-          {subscribed ? (
-            <div style={{ color: '#111', fontSize: '1.05rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', fontFamily: "'Space Mono', monospace", justifyContent: 'center' }}>
-              <i className="fas fa-check-circle" style={{ marginRight: '8px', color: '#111' }}></i> You're on the list.
-            </div>
-          ) : (
-            <form onSubmit={handleSubscribe} style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center', maxWidth: '500px', width: '100%' }}>
-              <input
-                type="email"
-                placeholder="your@email.com"
-                required
-                value={emailInput}
-                onChange={(e) => setEmailInput(e.target.value)}
-                style={{ flex: '1', minWidth: '250px', padding: '1rem', borderRadius: '50px', border: '1px solid #111', fontSize: '1rem', fontFamily: "'Space Mono', monospace", outline: 'none' }}
-              />
-              <button type="submit" style={{ padding: '1rem 2.5rem', backgroundColor: '#111', color: '#fff', border: 'none', borderRadius: '50px', fontWeight: 'bold', fontSize: '1rem', cursor: 'pointer', fontFamily: "'Space Mono', monospace" }}>
-                Notify me
-              </button>
-            </form>
-          )}
         </div>
       </section>
 
