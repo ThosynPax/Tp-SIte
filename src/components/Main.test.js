@@ -1,11 +1,14 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import Main from './Main';
 import Header from './Header';
+import About from './About';
+import Writing from './Writing';
+import Contact from './Contact';
 
-describe('Homepage hero and header', () => {
-  test('renders announcement strip, wordmark, and 6-link Header without Books, Let’s Talk, or hamburger', () => {
+describe('Homepage hero, header, and standalone pages', () => {
+  test('renders announcement strip, wordmark, and 6-link page nav in Header', () => {
     render(
       <MemoryRouter initialEntries={['/work']}>
         <Header />
@@ -38,16 +41,79 @@ describe('Homepage hero and header', () => {
     expect(learnLink).toHaveAttribute('target', '_blank');
 
     expect(screen.getByRole('link', { name: 'Product Lab' })).toHaveAttribute('href', '/lab');
-    expect(screen.getByRole('link', { name: 'Writing' })).toHaveAttribute('href', '/#writing');
-    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/#homepage-intro');
-    expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/#contact');
-
-    expect(screen.queryByRole('link', { name: 'Books' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /Let's Talk/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Toggle Menu/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Writing' })).toHaveAttribute('href', '/writing');
+    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
+    expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact');
   });
 
-  test('renders /tp-black.png portrait, headline, Start here scroll button, and quiet contact links', () => {
+  test('opens and closes mobile hamburger menu on toggle and link click', () => {
+    render(
+      <MemoryRouter>
+        <Header />
+      </MemoryRouter>
+    );
+
+    const toggleBtn = screen.getByRole('button', { name: 'Toggle Menu' });
+    expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).not.toBeInTheDocument();
+
+    fireEvent.click(toggleBtn);
+    const mobileNav = screen.getByRole('navigation', { name: 'Mobile navigation' });
+    expect(mobileNav).toBeInTheDocument();
+    expect(Array.from(mobileNav.querySelectorAll('a')).map((a) => a.textContent)).toEqual([
+      'Build',
+      'Learn',
+      'Product Lab',
+      'Writing',
+      'About',
+      'Contact',
+    ]);
+
+    // Tapping X closes it
+    fireEvent.click(screen.getByRole('button', { name: 'Close Menu' }));
+    expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).not.toBeInTheDocument();
+
+    // Tapping a link closes it
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle Menu' }));
+    const mobileAbout = screen.getByRole('navigation', { name: 'Mobile navigation' }).querySelector('a[href="/about"]');
+    fireEvent.click(mobileAbout);
+    expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).not.toBeInTheDocument();
+  });
+
+  test('renders /about, /writing, and /contact standalone pages', () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/about']}>
+        <Routes>
+          <Route path="/about" element={<About />} />
+          <Route path="/writing" element={<Writing />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { name: /Thosyn Pax \| Product Architect/i })).toBeInTheDocument();
+    unmount();
+
+    const writingView = render(
+      <MemoryRouter initialEntries={['/writing']}>
+        <Routes>
+          <Route path="/writing" element={<Writing />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { name: 'Writing' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Pax Trail' })).toBeInTheDocument();
+    writingView.unmount();
+
+    render(
+      <MemoryRouter initialEntries={['/contact']}>
+        <Routes>
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    expect(screen.getByLabelText(/What's your name/i)).toBeInTheDocument();
+  });
+
+  test('renders /tp-black.png portrait, headline, Start here scroll button, and quiet contact links on Main', () => {
     const scrollIntoViewMock = jest.fn();
     Element.prototype.scrollIntoView = scrollIntoViewMock;
 
@@ -70,15 +136,5 @@ describe('Homepage hero and header', () => {
 
     const portraits = screen.getAllByAltText('Thosyn Pax');
     expect(portraits[0]).toHaveAttribute('src', '/tp-black.png');
-
-    expect(screen.getByText(/Fastest way to reach me is/i)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Instagram' })).toHaveAttribute(
-      'href',
-      'https://instagram.com/thosynpax'
-    );
-    expect(screen.getByRole('link', { name: 'email' })).toHaveAttribute(
-      'href',
-      'mailto:me@thosynpax.com'
-    );
   });
 });

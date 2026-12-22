@@ -8,6 +8,9 @@ import LabFooter from './components/LabFooter';
 import Link from './components/Links';
 import Work from './components/Work';
 import Books from './components/Books';
+import About from './components/About';
+import Writing from './components/Writing';
+import Contact from './components/Contact';
 import Lab from './components/Lab';
 import Resources from './components/Resources';
 import LabStory from './components/lab/LabStory';
@@ -77,6 +80,9 @@ const App = () => {
             <Route path="/" element={<PageWrapper title="Home"><Main theme={theme} /></PageWrapper>} />
             <Route path="/work" element={<PageWrapper title="Work"><Work theme={theme} /></PageWrapper>} />
             <Route path="/books" element={<PageWrapper title="Books"><Books theme={theme} /></PageWrapper>} />
+            <Route path="/about" element={<PageWrapper title="About"><About theme={theme} /></PageWrapper>} />
+            <Route path="/writing" element={<PageWrapper title="Writing"><Writing theme={theme} /></PageWrapper>} />
+            <Route path="/contact" element={<PageWrapper title="Contact"><Contact theme={theme} /></PageWrapper>} />
             <Route path="/lab" element={<PageWrapper title="The Lab" isLab={true}><Lab theme={theme} /></PageWrapper>} />
             <Route path="/lab/story" element={<PageWrapper title="Story" isLab={true}><LabStory theme={theme} /></PageWrapper>} />
             <Route path="/lab/store" element={<PageWrapper title="Store" isLab={true}><LabStore theme={theme} /></PageWrapper>} />

@@ -6688,12 +6688,39 @@ header.lab-header,
   font-weight: 700;
 }
 
+.tp-mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  padding: 0.4rem;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.tp-mobile-toggle:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 2px;
+}
+
+.tp-mobile-backdrop {
+  display: none;
+}
+
+.tp-mobile-menu {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .tp-header-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
-    padding: 0.5rem 1rem 0.65rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.35rem 1rem;
   }
 
   .tp-wordmark {
@@ -6701,16 +6728,56 @@ header.lab-header,
   }
 
   .tp-nav-links {
-    width: 100%;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
+    display: none;
   }
 
-  .tp-nav-link {
-    font-size: 0.82rem;
-    min-height: 36px;
-    padding: 0.25rem 0;
+  .tp-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .tp-mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 998;
+  }
+
+  .tp-mobile-menu.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    background-color: #ffffff;
+    color: #111111;
+    padding: 0.5rem 1.25rem 1rem;
+    border-top: 1px solid rgba(17, 17, 17, 0.12);
+    border-bottom: 1.5px solid #111111;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  }
+
+  .tp-mobile-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #111111;
+    text-decoration: none;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+  }
+
+  .tp-mobile-link:last-child {
+    border-bottom: none;
+  }
+
+  .tp-mobile-link:hover,
+  .tp-mobile-link.active {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 700;
   }
 }
 
