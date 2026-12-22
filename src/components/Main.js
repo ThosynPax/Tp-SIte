@@ -62,7 +62,7 @@ const Main = ({ theme }) => {
           flex-direction: column;
           justify-content: center;
           align-items: flex-start;
-          padding: clamp(2rem, 4vw, 3.25rem) clamp(2rem, 5.5vw, 5rem);
+          padding: clamp(2.5rem, 4.5vw, 3.5rem) clamp(2rem, 5.5vw, 5rem);
           box-sizing: border-box;
         }
         .tp-split-hero-top {
