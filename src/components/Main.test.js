@@ -5,9 +5,9 @@ import Main from './Main';
 import Header from './Header';
 
 describe('Homepage hero and header', () => {
-  test('renders announcement strip, wordmark, and menu links in Header', () => {
+  test('renders announcement strip, wordmark, and 6-link Header without Books, Let’s Talk, or hamburger', () => {
     render(
-      <MemoryRouter>
+      <MemoryRouter initialEntries={['/work']}>
         <Header />
       </MemoryRouter>
     );
@@ -18,6 +18,33 @@ describe('Homepage hero and header', () => {
       'https://afriheals.selar.com/216225981e'
     );
     expect(screen.getByRole('link', { name: 'Thosyn Pax' })).toHaveAttribute('href', '/');
+
+    const nav = screen.getByRole('navigation', { name: 'Primary navigation' });
+    const links = Array.from(nav.querySelectorAll('a'));
+    expect(links.map((a) => a.textContent)).toEqual([
+      'Build',
+      'Learn',
+      'Product Lab',
+      'Writing',
+      'About',
+      'Contact',
+    ]);
+
+    expect(screen.getByRole('link', { name: 'Build' })).toHaveAttribute('href', '/work');
+    expect(screen.getByRole('link', { name: 'Build' })).toHaveAttribute('aria-current', 'page');
+
+    const learnLink = screen.getByRole('link', { name: 'Learn' });
+    expect(learnLink).toHaveAttribute('href', 'https://www.withpaste.com/');
+    expect(learnLink).toHaveAttribute('target', '_blank');
+
+    expect(screen.getByRole('link', { name: 'Product Lab' })).toHaveAttribute('href', '/lab');
+    expect(screen.getByRole('link', { name: 'Writing' })).toHaveAttribute('href', '/#writing');
+    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/#homepage-intro');
+    expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/#contact');
+
+    expect(screen.queryByRole('link', { name: 'Books' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Let's Talk/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Toggle Menu/i })).not.toBeInTheDocument();
   });
 
   test('renders /tp-black.png portrait, headline, Start here scroll button, and quiet contact links', () => {

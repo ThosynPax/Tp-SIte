@@ -144,11 +144,17 @@ const Main = ({ theme }) => {
             max-height: none;
           }
           .tp-split-hero-left {
-            padding: 2rem 1.25rem;
+            min-height: calc(100vh - 96px);
+            min-height: calc(100svh - 96px);
+            justify-content: center;
+            padding: 3rem 1.5rem 2.75rem;
           }
           .tp-split-hero-title {
             font-size: clamp(1.65rem, 6.5vw, 2.25rem);
             margin-bottom: 1.5rem;
+          }
+          .tp-split-hero-contact {
+            margin-top: 2.25rem;
           }
           .tp-split-hero-right {
             min-height: 0;
@@ -484,7 +490,7 @@ const Main = ({ theme }) => {
               </div>
 
               {/* WRITING */}
-              <div className="brief-content">
+              <div className="brief-content" id="writing">
                 <span className="tp-section-label">&#123; Writing &#125;</span>
                 <h2 className="roles-grid">Writing</h2>
 
@@ -536,7 +542,7 @@ const Main = ({ theme }) => {
               </div>
 
               {/* CONTACT */}
-              <div className="brief-content">
+              <div className="brief-content" id="contact">
                 <span className="tp-section-label">&#123; Contact &#125;</span>
                 <h2 className="roles-grid">Contact</h2>
 
