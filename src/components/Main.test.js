@@ -26,7 +26,7 @@ describe('Main split homepage hero', () => {
     expect(scrollIntoViewMock).toHaveBeenCalledWith({ behavior: 'smooth' });
 
     const portraits = screen.getAllByAltText('Thosyn Pax');
-    expect(portraits[0]).toHaveAttribute('src', '/Tpsite.jpg');
+    expect(portraits[0]).toHaveAttribute('src', expect.stringContaining('thosyn-pax'));
 
     expect(screen.queryByText(/Open for new projects/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/resume/i)).not.toBeInTheDocument();

@@ -1787,7 +1787,7 @@ header.lab-header,
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.45rem 1.15rem;
+  padding: 0.35rem 1rem;
   border-radius: 9999px;
   border: 1.5px solid transparent;
   transition: all 0.2s ease;
@@ -6605,9 +6605,17 @@ header.lab-header,
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 1.5rem 3.5rem;
+  padding: 0.65rem 3.5rem;
   width: 100%;
   box-sizing: border-box;
+}
+
+.tp-header .logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
 
 .tp-nav-desktop {
@@ -6623,7 +6631,7 @@ header.lab-header,
   font-weight: 500;
   color: var(--text-color);
   text-decoration: none;
-  padding: 0.45rem 1.15rem;
+  padding: 0.35rem 1rem;
   border-radius: 9999px;
   border: 1.5px solid transparent;
   transition: all 0.2s ease;
@@ -6652,7 +6660,7 @@ header.lab-header,
   font-weight: 600;
   color: var(--bg-color);
   background-color: var(--text-color);
-  padding: 0.55rem 1.3rem;
+  padding: 0.45rem 1.15rem;
   border-radius: 9999px;
   text-decoration: none;
   transition: opacity 0.2s ease;
@@ -6726,7 +6734,12 @@ header.lab-header,
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.2rem 1.5rem;
+    padding: 0.55rem 1.25rem;
+  }
+
+  .tp-header .logo {
+    width: 34px;
+    height: 34px;
   }
 
   .tp-nav-desktop,
@@ -6736,6 +6749,8 @@ header.lab-header,
 
   .tp-mobile-toggle {
     display: flex;
+    min-width: 44px;
+    min-height: 44px;
   }
 }
 

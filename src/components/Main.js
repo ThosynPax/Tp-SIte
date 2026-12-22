@@ -2,6 +2,10 @@ import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import '../App.css';
 import useSEO from '../hooks/useSEO';
+import heroPortrait from '../assets/thosyn-pax.jpg';
+
+// Single source for the homepage hero portrait — swap this import/constant to change the image.
+const HERO_PORTRAIT_SRC = heroPortrait;
 
 const Main = ({ theme }) => {
   useSEO({
@@ -46,7 +50,7 @@ const Main = ({ theme }) => {
           display: grid;
           grid-template-columns: 1fr 1fr;
           width: 100%;
-          min-height: clamp(540px, calc(100vh - 96px), 780px);
+          min-height: clamp(540px, calc(100vh - 64px), 780px);
           background-color: #111111;
           overflow: hidden;
         }
@@ -100,13 +104,13 @@ const Main = ({ theme }) => {
           background-color: #111111;
           overflow: hidden;
         }
-        .tp-split-hero-right picture,
         .tp-split-hero-img {
           width: 100%;
           height: 100%;
           display: block;
           object-fit: cover;
-          object-position: 50% 18%;
+          object-position: 50% 15%;
+          filter: grayscale(100%);
         }
         @media (max-width: 900px) {
           .tp-split-hero {
@@ -310,16 +314,13 @@ const Main = ({ theme }) => {
         </div>
 
         <div className="tp-split-hero-right">
-          <picture>
-            <source srcSet="/Tpsite.webp" type="image/webp" />
-            <img
-              src="/Tpsite.jpg"
-              alt="Thosyn Pax"
-              className="tp-split-hero-img"
-              loading="eager"
-              fetchpriority="high"
-            />
-          </picture>
+          <img
+            src={HERO_PORTRAIT_SRC}
+            alt="Thosyn Pax"
+            className="tp-split-hero-img"
+            loading="eager"
+            fetchpriority="high"
+          />
         </div>
       </section>
 
