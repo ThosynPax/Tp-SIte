@@ -28,12 +28,102 @@ const Main = ({ theme }) => {
     });
   }, []);
 
+  const scrollToIntro = () => {
+    const el = document.getElementById('homepage-intro');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <main className="site-body" style={{ marginTop: 0, paddingTop: 0 }}>
       <style>{`
         @keyframes skeletonPulse {
           0%, 100% { opacity: 1; }
           50% { opacity: 0.4; }
+        }
+        .tp-split-hero {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          width: 100%;
+          min-height: clamp(540px, calc(100vh - 96px), 780px);
+          background-color: #111111;
+          overflow: hidden;
+        }
+        .tp-split-hero-left {
+          background-color: #111111;
+          color: #ffffff;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: flex-start;
+          padding: clamp(2.5rem, 6vw, 5.5rem);
+          box-sizing: border-box;
+        }
+        .tp-split-hero-title {
+          font-family: 'Space Mono', monospace;
+          font-size: clamp(2rem, 3.6vw, 3.25rem);
+          font-weight: 700;
+          line-height: 1.16;
+          letter-spacing: -0.02em;
+          color: #ffffff;
+          margin: 0 0 2.25rem 0;
+          max-width: 18ch;
+        }
+        .tp-split-hero-btn {
+          display: inline-block;
+          background-color: #ffffff;
+          color: #111111;
+          border: none;
+          border-radius: 9999px;
+          padding: 0.9rem 2.2rem;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.95rem;
+          font-weight: 700;
+          cursor: pointer;
+          text-decoration: none;
+          transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .tp-split-hero-btn:hover {
+          opacity: 0.88;
+          transform: translateY(-1px);
+        }
+        .tp-split-hero-btn:focus-visible {
+          outline: 2px solid #ffffff;
+          outline-offset: 4px;
+        }
+        .tp-split-hero-right {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          min-height: 540px;
+          background-color: #111111;
+          overflow: hidden;
+        }
+        .tp-split-hero-right picture,
+        .tp-split-hero-img {
+          width: 100%;
+          height: 100%;
+          display: block;
+          object-fit: cover;
+          object-position: 50% 18%;
+        }
+        @media (max-width: 900px) {
+          .tp-split-hero {
+            grid-template-columns: 1fr;
+            min-height: auto;
+          }
+          .tp-split-hero-left {
+            padding: 3rem 1.5rem;
+          }
+          .tp-split-hero-title {
+            font-size: clamp(1.75rem, 7vw, 2.35rem);
+            margin-bottom: 1.75rem;
+          }
+          .tp-split-hero-right {
+            min-height: 0;
+            height: 440px;
+          }
         }
         .wrapper { 
           padding: 0; 
@@ -175,7 +265,7 @@ const Main = ({ theme }) => {
             margin-bottom: 2rem; 
           }
           .full-width-black {
-            margin-top: -80px;
+            margin-top: 0;
           }
           ul {
             padding-left: 0.8rem;
@@ -204,7 +294,36 @@ const Main = ({ theme }) => {
         }
       `}</style>
 
-      <div className="wrapper">
+      {/* ── SPLIT HERO ── */}
+      <section className="tp-split-hero" aria-label="Introduction">
+        <div className="tp-split-hero-left">
+          <h1 className="tp-split-hero-title">
+            I build tech products and teach people how to build their own.
+          </h1>
+          <button
+            type="button"
+            className="tp-split-hero-btn"
+            onClick={scrollToIntro}
+          >
+            Start here
+          </button>
+        </div>
+
+        <div className="tp-split-hero-right">
+          <picture>
+            <source srcSet="/Tpsite.webp" type="image/webp" />
+            <img
+              src="/Tpsite.jpg"
+              alt="Thosyn Pax"
+              className="tp-split-hero-img"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
+        </div>
+      </section>
+
+      <div className="wrapper" id="homepage-intro" style={{ paddingTop: '3.5rem' }}>
         <div className="full-width-black">
           <div className="black-section" style={{ background: 'transparent' }}>
             <section className="content-section container" style={{ maxWidth: "760px", margin: "0 auto", textAlign: "left" }}>
