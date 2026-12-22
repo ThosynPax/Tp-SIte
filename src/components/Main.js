@@ -47,7 +47,7 @@ const Main = ({ theme }) => {
         }
         .tp-split-hero {
           display: grid;
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
           width: 100%;
           height: clamp(480px, calc(100vh - 80px), 660px);
           min-height: 480px;
@@ -60,9 +60,8 @@ const Main = ({ theme }) => {
           color: #ffffff;
           display: flex;
           flex-direction: column;
-          justify-content: space-between;
+          justify-content: center;
           align-items: flex-start;
-          gap: 1.75rem;
           padding: clamp(2rem, 4vw, 3.25rem) clamp(2rem, 5.5vw, 5rem);
           box-sizing: border-box;
         }
@@ -70,6 +69,7 @@ const Main = ({ theme }) => {
           display: flex;
           flex-direction: column;
           align-items: flex-start;
+          width: 100%;
         }
         .tp-split-hero-title {
           font-family: 'Space Mono', monospace;
@@ -105,21 +105,17 @@ const Main = ({ theme }) => {
           outline-offset: 4px;
         }
         .tp-split-hero-contact {
-          margin: 0;
+          margin: 1.35rem 0 0 0;
           font-family: 'Space Mono', monospace;
-          font-size: 0.86rem;
-          letter-spacing: 0.01em;
+          font-size: 0.84rem;
           line-height: 1.6;
-          color: rgba(255, 255, 255, 0.78);
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 0.35rem 0.55rem;
+          color: rgba(255, 255, 255, 0.72);
+          max-width: 44ch;
         }
         .tp-split-hero-link {
           color: #ffffff;
           text-decoration: underline;
-          text-underline-offset: 4px;
+          text-underline-offset: 3px;
         }
         .tp-split-hero-link:hover {
           opacity: 0.82;
@@ -138,7 +134,7 @@ const Main = ({ theme }) => {
           height: 100%;
           display: block;
           object-fit: cover;
-          object-position: 50% 15%;
+          object-position: 50% 10%;
         }
         @media (max-width: 900px) {
           .tp-split-hero {
@@ -149,7 +145,6 @@ const Main = ({ theme }) => {
           }
           .tp-split-hero-left {
             padding: 2rem 1.25rem;
-            gap: 2rem;
           }
           .tp-split-hero-title {
             font-size: clamp(1.65rem, 6.5vw, 2.25rem);
@@ -347,10 +342,7 @@ const Main = ({ theme }) => {
             >
               Start here
             </button>
-          </div>
-
-          <p className="tp-split-hero-contact">
-            <span>
+            <p className="tp-split-hero-contact">
               Fastest way to reach me is{' '}
               <a
                 href="https://instagram.com/thosynpax"
@@ -359,13 +351,13 @@ const Main = ({ theme }) => {
                 className="tp-split-hero-link"
               >
                 Instagram
+              </a>{' '}
+              and{' '}
+              <a href="mailto:me@thosynpax.com" className="tp-split-hero-link">
+                email
               </a>
-            </span>
-            <span aria-hidden="true">·</span>
-            <a href="mailto:me@thosynpax.com" className="tp-split-hero-link">
-              me@thosynpax.com
-            </a>
-          </p>
+            </p>
+          </div>
         </div>
 
         <div className="tp-split-hero-right">

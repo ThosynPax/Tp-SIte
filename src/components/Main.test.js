@@ -44,11 +44,12 @@ describe('Homepage hero and header', () => {
     const portraits = screen.getAllByAltText('Thosyn Pax');
     expect(portraits[0]).toHaveAttribute('src', '/tp-black.png');
 
+    expect(screen.getByText(/Fastest way to reach me is/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Instagram' })).toHaveAttribute(
       'href',
       'https://instagram.com/thosynpax'
     );
-    expect(screen.getAllByRole('link', { name: 'me@thosynpax.com' })[0]).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'email' })).toHaveAttribute(
       'href',
       'mailto:me@thosynpax.com'
     );
