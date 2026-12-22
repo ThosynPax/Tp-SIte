@@ -6607,12 +6607,13 @@ header.lab-header,
   background-color: #3F4525;
   color: #ffffff;
   font-family: 'Space Mono', monospace;
-  font-size: 0.78rem;
-  line-height: 1.4;
+  font-size: clamp(0.68rem, 2.7vw, 0.78rem);
+  line-height: 1.35;
   text-align: center;
-  padding: 0.35rem 1rem;
+  padding: 0.35rem 0.75rem;
   white-space: normal;
-  word-break: break-word;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
 }
 
 .tp-announcement-link {
@@ -6645,6 +6646,7 @@ header.lab-header,
   display: inline-flex;
   align-items: center;
   min-height: 36px;
+  white-space: nowrap;
 }
 
 .tp-nav-desktop {
@@ -6664,6 +6666,7 @@ header.lab-header,
   border-radius: 9999px;
   border: 1.5px solid transparent;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .tp-nav-link:hover {

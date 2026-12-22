@@ -49,7 +49,9 @@ const Main = ({ theme }) => {
           display: grid;
           grid-template-columns: 1fr 1fr;
           width: 100%;
-          min-height: clamp(480px, calc(100vh - 82px), 680px);
+          height: clamp(480px, calc(100vh - 80px), 660px);
+          min-height: 480px;
+          max-height: 660px;
           background-color: #111111;
           overflow: hidden;
         }
@@ -60,7 +62,7 @@ const Main = ({ theme }) => {
           flex-direction: column;
           justify-content: space-between;
           align-items: flex-start;
-          gap: 2.5rem;
+          gap: 1.75rem;
           padding: clamp(2rem, 4vw, 3.25rem) clamp(2rem, 5.5vw, 5rem);
           box-sizing: border-box;
         }
@@ -71,12 +73,12 @@ const Main = ({ theme }) => {
         }
         .tp-split-hero-title {
           font-family: 'Space Mono', monospace;
-          font-size: clamp(2rem, 3.5vw, 3.15rem);
+          font-size: clamp(1.9rem, 3.4vw, 3.05rem);
           font-weight: 700;
           line-height: 1.16;
           letter-spacing: -0.02em;
           color: #ffffff;
-          margin: 0 0 2rem 0;
+          margin: 0 0 1.75rem 0;
           max-width: 18ch;
         }
         .tp-split-hero-btn {
@@ -105,18 +107,19 @@ const Main = ({ theme }) => {
         .tp-split-hero-contact {
           margin: 0;
           font-family: 'Space Mono', monospace;
-          font-size: 0.84rem;
+          font-size: 0.86rem;
+          letter-spacing: 0.01em;
           line-height: 1.6;
-          color: rgba(255, 255, 255, 0.72);
+          color: rgba(255, 255, 255, 0.78);
           display: flex;
           flex-wrap: wrap;
           align-items: center;
-          gap: 0.35rem 0.5rem;
+          gap: 0.35rem 0.55rem;
         }
         .tp-split-hero-link {
           color: #ffffff;
           text-decoration: underline;
-          text-underline-offset: 3px;
+          text-underline-offset: 4px;
         }
         .tp-split-hero-link:hover {
           opacity: 0.82;
@@ -125,21 +128,24 @@ const Main = ({ theme }) => {
           position: relative;
           width: 100%;
           height: 100%;
-          min-height: 480px;
           background-color: #111111;
           overflow: hidden;
         }
         .tp-split-hero-img {
+          position: absolute;
+          inset: 0;
           width: 100%;
           height: 100%;
           display: block;
           object-fit: cover;
-          object-position: 50% 18%;
+          object-position: 50% 15%;
         }
         @media (max-width: 900px) {
           .tp-split-hero {
             grid-template-columns: 1fr;
-            min-height: auto;
+            height: auto;
+            min-height: 0;
+            max-height: none;
           }
           .tp-split-hero-left {
             padding: 2rem 1.25rem;
@@ -152,6 +158,10 @@ const Main = ({ theme }) => {
           .tp-split-hero-right {
             min-height: 0;
             height: 420px;
+          }
+          .tp-split-hero-img {
+            position: static;
+            object-position: 50% 18%;
           }
         }
         .wrapper { 
