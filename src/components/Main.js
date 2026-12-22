@@ -2,10 +2,9 @@ import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import '../App.css';
 import useSEO from '../hooks/useSEO';
-import heroPortrait from '../assets/thosyn-pax.jpg';
 
-// Single source for the homepage hero portrait — swap this import/constant to change the image.
-const HERO_PORTRAIT_SRC = heroPortrait;
+// Single source for the homepage hero portrait — swap this constant to change the image.
+const HERO_PORTRAIT_SRC = '/tp-black.png';
 
 const Main = ({ theme }) => {
   useSEO({
@@ -50,7 +49,7 @@ const Main = ({ theme }) => {
           display: grid;
           grid-template-columns: 1fr 1fr;
           width: 100%;
-          min-height: clamp(540px, calc(100vh - 64px), 780px);
+          min-height: clamp(480px, calc(100vh - 82px), 680px);
           background-color: #111111;
           overflow: hidden;
         }
@@ -59,19 +58,25 @@ const Main = ({ theme }) => {
           color: #ffffff;
           display: flex;
           flex-direction: column;
-          justify-content: center;
+          justify-content: space-between;
           align-items: flex-start;
-          padding: clamp(2.5rem, 6vw, 5.5rem);
+          gap: 2.5rem;
+          padding: clamp(2rem, 4vw, 3.25rem) clamp(2rem, 5.5vw, 5rem);
           box-sizing: border-box;
+        }
+        .tp-split-hero-top {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
         }
         .tp-split-hero-title {
           font-family: 'Space Mono', monospace;
-          font-size: clamp(2rem, 3.6vw, 3.25rem);
+          font-size: clamp(2rem, 3.5vw, 3.15rem);
           font-weight: 700;
           line-height: 1.16;
           letter-spacing: -0.02em;
           color: #ffffff;
-          margin: 0 0 2.25rem 0;
+          margin: 0 0 2rem 0;
           max-width: 18ch;
         }
         .tp-split-hero-btn {
@@ -80,7 +85,7 @@ const Main = ({ theme }) => {
           color: #111111;
           border: none;
           border-radius: 9999px;
-          padding: 0.9rem 2.2rem;
+          padding: 0.85rem 2.1rem;
           font-family: 'Space Mono', monospace;
           font-size: 0.95rem;
           font-weight: 700;
@@ -92,15 +97,35 @@ const Main = ({ theme }) => {
           opacity: 0.88;
           transform: translateY(-1px);
         }
-        .tp-split-hero-btn:focus-visible {
+        .tp-split-hero-btn:focus-visible,
+        .tp-split-hero-link:focus-visible {
           outline: 2px solid #ffffff;
           outline-offset: 4px;
+        }
+        .tp-split-hero-contact {
+          margin: 0;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.84rem;
+          line-height: 1.6;
+          color: rgba(255, 255, 255, 0.72);
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.35rem 0.5rem;
+        }
+        .tp-split-hero-link {
+          color: #ffffff;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+        .tp-split-hero-link:hover {
+          opacity: 0.82;
         }
         .tp-split-hero-right {
           position: relative;
           width: 100%;
           height: 100%;
-          min-height: 540px;
+          min-height: 480px;
           background-color: #111111;
           overflow: hidden;
         }
@@ -109,8 +134,7 @@ const Main = ({ theme }) => {
           height: 100%;
           display: block;
           object-fit: cover;
-          object-position: 50% 15%;
-          filter: grayscale(100%);
+          object-position: 50% 18%;
         }
         @media (max-width: 900px) {
           .tp-split-hero {
@@ -118,15 +142,16 @@ const Main = ({ theme }) => {
             min-height: auto;
           }
           .tp-split-hero-left {
-            padding: 3rem 1.5rem;
+            padding: 2rem 1.25rem;
+            gap: 2rem;
           }
           .tp-split-hero-title {
-            font-size: clamp(1.75rem, 7vw, 2.35rem);
-            margin-bottom: 1.75rem;
+            font-size: clamp(1.65rem, 6.5vw, 2.25rem);
+            margin-bottom: 1.5rem;
           }
           .tp-split-hero-right {
             min-height: 0;
-            height: 440px;
+            height: 420px;
           }
         }
         .wrapper { 
@@ -301,16 +326,36 @@ const Main = ({ theme }) => {
       {/* ── SPLIT HERO ── */}
       <section className="tp-split-hero" aria-label="Introduction">
         <div className="tp-split-hero-left">
-          <h1 className="tp-split-hero-title">
-            I build tech products and teach people how to build their own.
-          </h1>
-          <button
-            type="button"
-            className="tp-split-hero-btn"
-            onClick={scrollToIntro}
-          >
-            Start here
-          </button>
+          <div className="tp-split-hero-top">
+            <h1 className="tp-split-hero-title">
+              I build tech products and teach people how to build their own.
+            </h1>
+            <button
+              type="button"
+              className="tp-split-hero-btn"
+              onClick={scrollToIntro}
+            >
+              Start here
+            </button>
+          </div>
+
+          <p className="tp-split-hero-contact">
+            <span>
+              Fastest way to reach me is{' '}
+              <a
+                href="https://instagram.com/thosynpax"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tp-split-hero-link"
+              >
+                Instagram
+              </a>
+            </span>
+            <span aria-hidden="true">·</span>
+            <a href="mailto:me@thosynpax.com" className="tp-split-hero-link">
+              me@thosynpax.com
+            </a>
+          </p>
         </div>
 
         <div className="tp-split-hero-right">
