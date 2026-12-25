@@ -136,5 +136,17 @@ describe('Homepage hero, header, and standalone pages', () => {
 
     const portraits = screen.getAllByAltText('Thosyn Pax');
     expect(portraits[0]).toHaveAttribute('src', '/tp-black.png');
+
+    expect(
+      screen.getByText(
+        'I build digital products, teach people technical skills, and help them grow careers in technology. I also work with businesses and founders to turn ideas into practical products.'
+      )
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Learn more' })).toHaveAttribute('href', '/about');
+    expect(
+      screen.queryByRole('heading', {
+        name: /Thosyn Pax \| Product Architect, Tech Educator, and Founder/i,
+      })
+    ).not.toBeInTheDocument();
   });
 });

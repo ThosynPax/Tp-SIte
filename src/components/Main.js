@@ -165,6 +165,45 @@ const Main = ({ theme }) => {
             object-position: 50% 18%;
           }
         }
+        .tp-below-hero-intro {
+          width: 100%;
+          background-color: #111111;
+          color: #ffffff;
+          border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .tp-below-hero-intro-inner {
+          max-width: 1140px;
+          margin: 0 auto;
+          padding: clamp(4rem, 9vw, 7.5rem) clamp(1.5rem, 5.5vw, 5rem);
+          text-align: left;
+          box-sizing: border-box;
+        }
+        .tp-below-hero-copy {
+          font-family: 'Space Mono', monospace;
+          font-size: clamp(1.25rem, 2.5vw, 2.05rem);
+          line-height: 1.5;
+          font-weight: 400;
+          color: #ffffff;
+          margin: 0 0 2rem 0;
+          max-width: 44ch;
+        }
+        .tp-below-hero-link {
+          display: inline-block;
+          font-family: 'Space Mono', monospace;
+          font-size: clamp(1rem, 1.3vw, 1.12rem);
+          font-weight: 500;
+          color: #ffffff;
+          text-decoration: underline;
+          text-underline-offset: 5px;
+          transition: opacity 0.2s ease;
+        }
+        .tp-below-hero-link:hover {
+          opacity: 0.78;
+        }
+        .tp-below-hero-link:focus-visible {
+          outline: 2px solid #ffffff;
+          outline-offset: 4px;
+        }
         .wrapper { 
           padding: 0; 
           font-family: 'Space Mono', monospace;
@@ -377,32 +416,22 @@ const Main = ({ theme }) => {
         </div>
       </section>
 
-      <div className="wrapper" id="homepage-intro" style={{ paddingTop: '3.5rem' }}>
+      {/* ── BELOW-HERO INTRO ── */}
+      <section id="homepage-intro" className="tp-below-hero-intro" aria-label="About intro">
+        <div className="tp-below-hero-intro-inner">
+          <p className="tp-below-hero-copy">
+            I build digital products, teach people technical skills, and help them grow careers in technology. I also work with businesses and founders to turn ideas into practical products.
+          </p>
+          <Link to="/about" className="tp-below-hero-link">
+            Learn more
+          </Link>
+        </div>
+      </section>
+
+      <div className="wrapper" style={{ paddingTop: '3.5rem' }}>
         <div className="full-width-black">
           <div className="black-section" style={{ background: 'transparent' }}>
             <section className="content-section container" style={{ maxWidth: "760px", margin: "0 auto", textAlign: "left" }}>
-
-              {/* INTRO */}
-              <div className="brief-content">
-                <span className="tp-section-label">&#123; Thosyn Pax &#125;</span>
-                <header className="intro">
-                  <h3 className="intro-title">
-                    Thosyn Pax | Product Architect, Tech Educator, and Founder
-                  </h3>
-                </header>
-                <p style={{ marginTop: "0.75rem", marginBottom: "1rem" }}>
-                  I've trained over 5,000 people across Africa, from complete beginners to working professionals, in product thinking, tech careers, and building real things.
-                </p>
-                <p style={{ marginTop: "0.5rem", marginBottom: "1rem" }}>
-                  My focus is the Business of Learning: building the products, programmes and systems that turn learning into real careers and real businesses.
-                </p>
-                <p style={{ marginTop: "0.5rem" }}>
-                  As a <strong>Product Architect</strong>, I build stable, scalable products through <Link to="/lab" className="brand-link">The Product Lab</Link>, and help Founders & CEOs avoid the "Vibecoding" trap.
-                </p>
-                <p style={{ marginTop: "0.5rem" }}>
-                  As a <strong>Tech Educator</strong>, I help professionals engineer high-earning, global careers through <a href="https://www.withpaste.com/" target="_blank" rel="noopener noreferrer" className="brand-link">PASTE</a>.
-                </p>
-              </div>
 
               {/* PROFILE PICTURE */}
               <div className="tp-polaroid-frame" style={{ marginTop: "3rem", textAlign: "center", marginBottom: "2.5rem" }}>
