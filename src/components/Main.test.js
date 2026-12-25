@@ -168,8 +168,7 @@ describe('Homepage hero, header, and standalone pages', () => {
     expect(learnWithMe).toHaveAttribute('href', 'https://www.withpaste.com/');
     expect(learnWithMe).toHaveAttribute('target', '_blank');
     expect(screen.getByText('Practice real tech skills at PASTE.')).toBeInTheDocument();
-    expect(screen.getByText('Business Analysis')).toBeInTheDocument();
-    expect(screen.getByText('SQL')).toBeInTheDocument();
-    expect(screen.getByText('UI/UX')).toBeInTheDocument();
+    expect(screen.getByAltText('Karpture')).toHaveAttribute('src', 'https://trykarpture.com/icons/icon128.png');
+    expect(screen.getByAltText('ReMake')).toHaveAttribute('src', 'https://remake.thosynpax.com/content/images/2026/07/logo.png');
   });
 });
