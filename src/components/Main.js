@@ -222,15 +222,15 @@ const Main = ({ theme }) => {
         }
         .tp-three-cards-section {
           width: 100%;
-          max-width: 1140px;
+          max-width: 1320px;
           margin: 0 auto;
-          padding: 4rem clamp(1.5rem, 5.5vw, 5rem) 1rem;
+          padding: 3.5rem clamp(1.25rem, 4vw, 3.5rem) 1rem;
           box-sizing: border-box;
         }
         .tp-three-cards-grid {
           display: grid;
-          grid-template-columns: 1fr 1.8fr 1fr;
-          gap: 1.5rem;
+          grid-template-columns: 1fr 1.65fr 1fr;
+          gap: 1rem;
           align-items: stretch;
           perspective: 900px;
         }
@@ -241,65 +241,209 @@ const Main = ({ theme }) => {
         }
         .tp-three-card {
           width: 100%;
-          min-height: 230px;
-          background-color: var(--bg-color);
+          min-height: 430px;
+          background-color: #f4f4f5;
           color: var(--text-color);
-          border: 2px solid var(--text-color);
-          border-radius: 14px;
-          padding: 2rem 1.75rem;
-          box-shadow: 4px 4px 0px var(--text-color);
+          border: 1px solid rgba(0, 0, 0, 0.06);
+          border-radius: 16px;
+          padding: 2.25rem 2rem;
           font-family: 'Space Mono', monospace;
           display: flex;
           flex-direction: column;
           justify-content: space-between;
+          gap: 1.75rem;
           text-decoration: none;
           box-sizing: border-box;
           transition: background-color 0.2s ease, color 0.2s ease;
         }
+        .theme-dark .tp-three-card {
+          background-color: #141414;
+          border-color: rgba(255, 255, 255, 0.06);
+        }
         .tp-three-card-link:hover {
-          background-color: var(--card-bg);
+          background-color: #ebebed;
+        }
+        .theme-dark .tp-three-card-link:hover {
+          background-color: #1a1a1a;
         }
         .tp-three-card-link:focus-visible {
           outline: 2px solid var(--text-color);
           outline-offset: 4px;
         }
         .tp-three-card-title {
-          margin: 0;
+          margin: 0 0 0.75rem 0;
           font-family: 'Space Mono', monospace;
-          font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+          font-size: clamp(1.15rem, 1.7vw, 1.4rem);
           font-weight: 700;
           line-height: 1.3;
           color: var(--header-color);
         }
-        .tp-three-card-list {
-          list-style: none;
-          margin: 1.5rem 0 0 0;
-          padding: 0;
-          display: flex;
-          flex-direction: column;
-          gap: 0.65rem;
-        }
-        .tp-three-card-list li {
+        .tp-three-card-desc {
           margin: 0;
           font-family: 'Space Mono', monospace;
-          font-size: 1.05rem;
-          line-height: 1.4;
+          font-size: 0.9rem;
+          line-height: 1.6;
+          color: var(--brief-text);
+        }
+        .tp-stack-icons {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 0.55rem;
+          width: 100%;
+        }
+        .tp-stack-tile {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 0.45rem;
+          padding: 0.75rem 0.35rem;
+          border-radius: 10px;
+          background-color: rgba(0, 0, 0, 0.045);
+          color: var(--text-color);
+          font-size: 0.65rem;
+          text-align: center;
+          line-height: 1.2;
+        }
+        .theme-dark .tp-stack-tile {
+          background-color: rgba(255, 255, 255, 0.055);
+        }
+        .tp-product-rows {
+          display: flex;
+          flex-direction: column;
+          gap: 1.35rem;
+          margin-top: 0.5rem;
+        }
+        .tp-product-row {
+          display: flex;
+          align-items: flex-start;
+          gap: 1rem;
+          padding: 1rem 1.1rem;
+          border-radius: 12px;
+          background-color: rgba(0, 0, 0, 0.04);
+        }
+        .theme-dark .tp-product-row {
+          background-color: rgba(255, 255, 255, 0.045);
+        }
+        .tp-product-icon {
+          width: 36px;
+          height: 36px;
+          border-radius: 9px;
+          background-color: rgba(0, 0, 0, 0.06);
+          color: var(--text-color);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+        .theme-dark .tp-product-icon {
+          background-color: rgba(255, 255, 255, 0.08);
+        }
+        .tp-product-name {
+          margin: 0 0 0.25rem 0;
+          font-size: 0.98rem;
+          font-weight: 700;
+          color: var(--header-color);
+        }
+        .tp-product-desc {
+          margin: 0;
+          font-size: 0.85rem;
+          line-height: 1.5;
+          color: var(--brief-text);
+        }
+        .tp-workshop-board {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0.6rem;
+          padding: 0.75rem;
+          border-radius: 12px;
+          background-color: rgba(0, 0, 0, 0.04);
+          font-size: 0.68rem;
           color: var(--text-color);
         }
-        .tp-three-card-arrow {
-          margin-top: 2rem;
-          font-size: 1.1rem;
+        .theme-dark .tp-workshop-board {
+          background-color: rgba(255, 255, 255, 0.04);
+        }
+        .tp-wb-card {
+          border-radius: 8px;
+          padding: 0.6rem;
+          background-color: rgba(255, 255, 255, 0.7);
+          border: 1px solid rgba(0, 0, 0, 0.08);
+          display: flex;
+          flex-direction: column;
+          gap: 0.35rem;
+        }
+        .theme-dark .tp-wb-card {
+          background-color: rgba(255, 255, 255, 0.06);
+          border-color: rgba(255, 255, 255, 0.08);
+        }
+        .tp-wb-sticky {
+          grid-column: 1 / -1;
+        }
+        .tp-wb-label {
           font-weight: 700;
-          color: var(--text-color);
-          align-self: flex-end;
+          font-size: 0.64rem;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          opacity: 0.75;
+        }
+        .tp-wb-flow {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.25rem;
+          font-size: 0.66rem;
+          font-weight: 600;
+        }
+        .tp-wb-node {
+          padding: 0.2rem 0.4rem;
+          border-radius: 4px;
+          background-color: rgba(0, 0, 0, 0.07);
+        }
+        .theme-dark .tp-wb-node {
+          background-color: rgba(255, 255, 255, 0.1);
+        }
+        .tp-wb-table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 0.62rem;
+        }
+        .tp-wb-table th,
+        .tp-wb-table td {
+          text-align: left;
+          padding: 0.15rem 0.25rem;
+          border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+        }
+        .tp-wb-wireframe {
+          display: flex;
+          flex-direction: column;
+          gap: 0.3rem;
+        }
+        .tp-wb-wf-bar {
+          height: 6px;
+          width: 65%;
+          border-radius: 3px;
+          background-color: currentColor;
+          opacity: 0.28;
+        }
+        .tp-wb-wf-blocks {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0.25rem;
+        }
+        .tp-wb-wf-box {
+          height: 22px;
+          border-radius: 4px;
+          border: 1px solid currentColor;
+          opacity: 0.32;
         }
         @media (max-width: 900px) {
           .tp-three-cards-grid {
             grid-template-columns: 1fr;
           }
           .tp-three-card {
-            min-height: 180px;
-            padding: 1.75rem 1.5rem;
+            min-height: 0;
+            padding: 1.75rem 1.4rem;
           }
         }
         .wrapper { 
@@ -533,14 +677,49 @@ const Main = ({ theme }) => {
             className="tp-three-card-motion"
             whileHover={
               canHover && !shouldReduceMotion
-                ? { y: -6, rotateX: 3, rotateY: 3, scale: 1.01 }
+                ? { y: -5, rotateX: 2.5, rotateY: 2.5, scale: 1.01 }
                 : undefined
             }
             transition={{ type: 'spring', stiffness: 260, damping: 20 }}
           >
             <Link to="/work" className="tp-three-card tp-three-card-link">
-              <h2 className="tp-three-card-title">Build with me</h2>
-              <span className="tp-three-card-arrow" aria-hidden="true">→</span>
+              <div>
+                <h2 className="tp-three-card-title">Build with me</h2>
+                <p className="tp-three-card-desc">
+                  I help founders and small teams turn ideas into working products.
+                </p>
+              </div>
+
+              <div className="tp-stack-icons" aria-label="Tools">
+                <div className="tp-stack-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                    <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+                    <ellipse cx="12" cy="12" rx="10" ry="4.2" />
+                    <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)" />
+                    <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)" />
+                  </svg>
+                  <span>React</span>
+                </div>
+                <div className="tp-stack-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                  <span>GitHub</span>
+                </div>
+                <div className="tp-stack-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 3L22 20H2L12 3Z" />
+                  </svg>
+                  <span>Vercel</span>
+                </div>
+                <div className="tp-stack-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 3L4 20h3.5l4.5-9.5L16.5 20H20L12 3z" />
+                    <path d="M8.5 15.5h7" />
+                  </svg>
+                  <span>Antigravity</span>
+                </div>
+              </div>
             </Link>
           </motion.div>
 
@@ -548,18 +727,55 @@ const Main = ({ theme }) => {
             className="tp-three-card-motion"
             whileHover={
               canHover && !shouldReduceMotion
-                ? { y: -6, rotateX: 3, scale: 1.01 }
+                ? { y: -5, rotateX: 2.5, scale: 1.01 }
                 : undefined
             }
             transition={{ type: 'spring', stiffness: 260, damping: 20 }}
           >
             <div className="tp-three-card">
               <h2 className="tp-three-card-title">Products I&apos;ve built</h2>
-              <ul className="tp-three-card-list">
-                <li>Karpture</li>
-                <li>ReMake</li>
-                <li>PASTE</li>
-              </ul>
+              <div className="tp-product-rows">
+                <div className="tp-product-row">
+                  <div className="tp-product-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="8" y="2" width="8" height="4" rx="1" />
+                      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="tp-product-name">Karpture</h3>
+                    <p className="tp-product-desc">Save and find what you copy.</p>
+                  </div>
+                </div>
+
+                <div className="tp-product-row">
+                  <div className="tp-product-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="M3 7l9 6 9-6" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="tp-product-name">ReMake</h3>
+                    <p className="tp-product-desc">Funding and free resources for builders.</p>
+                  </div>
+                </div>
+
+                <div className="tp-product-row">
+                  <div className="tp-product-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="3" y="3" width="7" height="7" rx="1" />
+                      <rect x="14" y="3" width="7" height="7" rx="1" />
+                      <rect x="3" y="14" width="7" height="7" rx="1" />
+                      <rect x="14" y="14" width="7" height="7" rx="1" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="tp-product-name">PASTE</h3>
+                    <p className="tp-product-desc">Practical tech training.</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </motion.div>
 
@@ -567,7 +783,7 @@ const Main = ({ theme }) => {
             className="tp-three-card-motion"
             whileHover={
               canHover && !shouldReduceMotion
-                ? { y: -6, rotateX: 3, rotateY: -3, scale: 1.01 }
+                ? { y: -5, rotateX: 2.5, rotateY: -2.5, scale: 1.01 }
                 : undefined
             }
             transition={{ type: 'spring', stiffness: 260, damping: 20 }}
@@ -578,8 +794,58 @@ const Main = ({ theme }) => {
               rel="noopener noreferrer"
               className="tp-three-card tp-three-card-link"
             >
-              <h2 className="tp-three-card-title">Learn with me</h2>
-              <span className="tp-three-card-arrow" aria-hidden="true">↗</span>
+              <div>
+                <h2 className="tp-three-card-title">Learn with me</h2>
+                <p className="tp-three-card-desc">
+                  Practice real tech skills at PASTE.
+                </p>
+              </div>
+
+              <div className="tp-workshop-board" aria-hidden="true">
+                <div className="tp-wb-card tp-wb-sticky">
+                  <span className="tp-wb-label">Business Analysis</span>
+                  <div className="tp-wb-flow">
+                    <span className="tp-wb-node">Need</span>
+                    <span>→</span>
+                    <span className="tp-wb-node">Spec</span>
+                    <span>→</span>
+                    <span className="tp-wb-node">Ship</span>
+                  </div>
+                </div>
+
+                <div className="tp-wb-card">
+                  <span className="tp-wb-label">SQL</span>
+                  <table className="tp-wb-table">
+                    <thead>
+                      <tr>
+                        <th>id</th>
+                        <th>role</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>PM</td>
+                      </tr>
+                      <tr>
+                        <td>2</td>
+                        <td>Dev</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="tp-wb-card">
+                  <span className="tp-wb-label">UI/UX</span>
+                  <div className="tp-wb-wireframe">
+                    <div className="tp-wb-wf-bar" />
+                    <div className="tp-wb-wf-blocks">
+                      <div className="tp-wb-wf-box" />
+                      <div className="tp-wb-wf-box" />
+                    </div>
+                  </div>
+                </div>
+              </div>
             </a>
           </motion.div>
         </div>

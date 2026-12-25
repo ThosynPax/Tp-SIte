@@ -151,11 +151,25 @@ describe('Homepage hero, header, and standalone pages', () => {
 
     // Three-card section directly below intro
     expect(screen.getByRole('link', { name: /Build with me/i })).toHaveAttribute('href', '/work');
+    expect(
+      screen.getByText('I help founders and small teams turn ideas into working products.')
+    ).toBeInTheDocument();
+    expect(screen.getByText('React')).toBeInTheDocument();
+    expect(screen.getByText('GitHub')).toBeInTheDocument();
+    expect(screen.getByText('Vercel')).toBeInTheDocument();
+    expect(screen.getByText('Antigravity')).toBeInTheDocument();
+
     expect(screen.getByRole('heading', { name: "Products I've built" })).toBeInTheDocument();
-    expect(screen.getByText('Karpture')).toBeInTheDocument();
-    expect(screen.getByText('ReMake')).toBeInTheDocument();
+    expect(screen.getByText('Save and find what you copy.')).toBeInTheDocument();
+    expect(screen.getByText('Funding and free resources for builders.')).toBeInTheDocument();
+    expect(screen.getByText('Practical tech training.')).toBeInTheDocument();
+
     const learnWithMe = screen.getByRole('link', { name: /Learn with me/i });
     expect(learnWithMe).toHaveAttribute('href', 'https://www.withpaste.com/');
     expect(learnWithMe).toHaveAttribute('target', '_blank');
+    expect(screen.getByText('Practice real tech skills at PASTE.')).toBeInTheDocument();
+    expect(screen.getByText('Business Analysis')).toBeInTheDocument();
+    expect(screen.getByText('SQL')).toBeInTheDocument();
+    expect(screen.getByText('UI/UX')).toBeInTheDocument();
   });
 });
