@@ -148,5 +148,14 @@ describe('Homepage hero, header, and standalone pages', () => {
         name: /Thosyn Pax \| Product Architect, Tech Educator, and Founder/i,
       })
     ).not.toBeInTheDocument();
+
+    // Three-card section directly below intro
+    expect(screen.getByRole('link', { name: /Build with me/i })).toHaveAttribute('href', '/work');
+    expect(screen.getByRole('heading', { name: "Products I've built" })).toBeInTheDocument();
+    expect(screen.getByText('Karpture')).toBeInTheDocument();
+    expect(screen.getByText('ReMake')).toBeInTheDocument();
+    const learnWithMe = screen.getByRole('link', { name: /Learn with me/i });
+    expect(learnWithMe).toHaveAttribute('href', 'https://www.withpaste.com/');
+    expect(learnWithMe).toHaveAttribute('target', '_blank');
   });
 });

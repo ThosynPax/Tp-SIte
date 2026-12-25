@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import '../App.css';
 import useSEO from '../hooks/useSEO';
 
@@ -20,6 +21,21 @@ const Main = ({ theme }) => {
 
   const imageSrc = theme?.toLowerCase() === 'dark' ? '/tp-black.png' : '/tp-light.png';
   const [imgLoaded, setImgLoaded] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+  const [canHover, setCanHover] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const update = () => setCanHover(mq.matches);
+    update();
+    if (mq.addEventListener) {
+      mq.addEventListener('change', update);
+      return () => mq.removeEventListener('change', update);
+    }
+    mq.addListener(update);
+    return () => mq.removeListener(update);
+  }, []);
 
 
 
@@ -203,6 +219,88 @@ const Main = ({ theme }) => {
         .tp-below-hero-link:focus-visible {
           outline: 2px solid #ffffff;
           outline-offset: 4px;
+        }
+        .tp-three-cards-section {
+          width: 100%;
+          max-width: 1140px;
+          margin: 0 auto;
+          padding: 4rem clamp(1.5rem, 5.5vw, 5rem) 1rem;
+          box-sizing: border-box;
+        }
+        .tp-three-cards-grid {
+          display: grid;
+          grid-template-columns: 1fr 1.8fr 1fr;
+          gap: 1.5rem;
+          align-items: stretch;
+          perspective: 900px;
+        }
+        .tp-three-card-motion {
+          height: 100%;
+          display: flex;
+          transform-style: preserve-3d;
+        }
+        .tp-three-card {
+          width: 100%;
+          min-height: 230px;
+          background-color: var(--bg-color);
+          color: var(--text-color);
+          border: 2px solid var(--text-color);
+          border-radius: 14px;
+          padding: 2rem 1.75rem;
+          box-shadow: 4px 4px 0px var(--text-color);
+          font-family: 'Space Mono', monospace;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          text-decoration: none;
+          box-sizing: border-box;
+          transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .tp-three-card-link:hover {
+          background-color: var(--card-bg);
+        }
+        .tp-three-card-link:focus-visible {
+          outline: 2px solid var(--text-color);
+          outline-offset: 4px;
+        }
+        .tp-three-card-title {
+          margin: 0;
+          font-family: 'Space Mono', monospace;
+          font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+          font-weight: 700;
+          line-height: 1.3;
+          color: var(--header-color);
+        }
+        .tp-three-card-list {
+          list-style: none;
+          margin: 1.5rem 0 0 0;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 0.65rem;
+        }
+        .tp-three-card-list li {
+          margin: 0;
+          font-family: 'Space Mono', monospace;
+          font-size: 1.05rem;
+          line-height: 1.4;
+          color: var(--text-color);
+        }
+        .tp-three-card-arrow {
+          margin-top: 2rem;
+          font-size: 1.1rem;
+          font-weight: 700;
+          color: var(--text-color);
+          align-self: flex-end;
+        }
+        @media (max-width: 900px) {
+          .tp-three-cards-grid {
+            grid-template-columns: 1fr;
+          }
+          .tp-three-card {
+            min-height: 180px;
+            padding: 1.75rem 1.5rem;
+          }
         }
         .wrapper { 
           padding: 0; 
@@ -425,6 +523,65 @@ const Main = ({ theme }) => {
           <Link to="/about" className="tp-below-hero-link">
             Learn more
           </Link>
+        </div>
+      </section>
+
+      {/* ── THREE-CARD SECTION ── */}
+      <section className="tp-three-cards-section" aria-label="Highlights">
+        <div className="tp-three-cards-grid">
+          <motion.div
+            className="tp-three-card-motion"
+            whileHover={
+              canHover && !shouldReduceMotion
+                ? { y: -6, rotateX: 3, rotateY: 3, scale: 1.01 }
+                : undefined
+            }
+            transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+          >
+            <Link to="/work" className="tp-three-card tp-three-card-link">
+              <h2 className="tp-three-card-title">Build with me</h2>
+              <span className="tp-three-card-arrow" aria-hidden="true">→</span>
+            </Link>
+          </motion.div>
+
+          <motion.div
+            className="tp-three-card-motion"
+            whileHover={
+              canHover && !shouldReduceMotion
+                ? { y: -6, rotateX: 3, scale: 1.01 }
+                : undefined
+            }
+            transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+          >
+            <div className="tp-three-card">
+              <h2 className="tp-three-card-title">Products I&apos;ve built</h2>
+              <ul className="tp-three-card-list">
+                <li>Karpture</li>
+                <li>ReMake</li>
+                <li>PASTE</li>
+              </ul>
+            </div>
+          </motion.div>
+
+          <motion.div
+            className="tp-three-card-motion"
+            whileHover={
+              canHover && !shouldReduceMotion
+                ? { y: -6, rotateX: 3, rotateY: -3, scale: 1.01 }
+                : undefined
+            }
+            transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+          >
+            <a
+              href="https://www.withpaste.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tp-three-card tp-three-card-link"
+            >
+              <h2 className="tp-three-card-title">Learn with me</h2>
+              <span className="tp-three-card-arrow" aria-hidden="true">↗</span>
+            </a>
+          </motion.div>
         </div>
       </section>
 
