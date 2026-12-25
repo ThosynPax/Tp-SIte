@@ -20,6 +20,10 @@ const Main = ({ theme }) => {
   };
 
   const imageSrc = theme?.toLowerCase() === 'dark' ? '/tp-black.png' : '/tp-light.png';
+  const pasteLogoSrc =
+    theme?.toLowerCase() === 'dark'
+      ? '/paste-logo-white-32d22a11.png'
+      : '/paste-logo-black-1ce179e3.png';
   const [imgLoaded, setImgLoaded] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const [canHover, setCanHover] = useState(false);
@@ -799,13 +803,13 @@ const Main = ({ theme }) => {
               </div>
 
               <div className="tp-product-row">
-                <div className="tp-product-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="3" y="3" width="7" height="7" rx="1" />
-                    <rect x="14" y="3" width="7" height="7" rx="1" />
-                    <rect x="3" y="14" width="7" height="7" rx="1" />
-                    <rect x="14" y="14" width="7" height="7" rx="1" />
-                  </svg>
+                <div className="tp-product-icon">
+                  <img
+                    src={pasteLogoSrc}
+                    alt="PASTE"
+                    className="tp-product-logo"
+                    loading="lazy"
+                  />
                 </div>
                 <div>
                   <h3 className="tp-product-name">PASTE</h3>

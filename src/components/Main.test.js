@@ -170,5 +170,6 @@ describe('Homepage hero, header, and standalone pages', () => {
     expect(screen.getByText('Practice real tech skills at PASTE.')).toBeInTheDocument();
     expect(screen.getByAltText('Karpture')).toHaveAttribute('src', 'https://trykarpture.com/icons/icon128.png');
     expect(screen.getByAltText('ReMake')).toHaveAttribute('src', 'https://remake.thosynpax.com/content/images/2026/07/logo.png');
+    expect(screen.getByAltText('PASTE')).toHaveAttribute('src', '/paste-logo-black-1ce179e3.png');
   });
 });
