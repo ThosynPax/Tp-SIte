@@ -157,6 +157,11 @@ describe('Homepage hero, header, and standalone pages', () => {
     expect(screen.getByText('React')).toBeInTheDocument();
     expect(screen.getByText('GitHub')).toBeInTheDocument();
     expect(screen.getByText('Vercel')).toBeInTheDocument();
+    expect(screen.getByText('Android')).toBeInTheDocument();
+    expect(screen.getByText('iOS')).toBeInTheDocument();
+    expect(screen.getByText('Figma')).toBeInTheDocument();
+    expect(screen.getByText('Node.js')).toBeInTheDocument();
+    expect(screen.getByText('Docker')).toBeInTheDocument();
     expect(screen.getByText('Antigravity')).toBeInTheDocument();
 
     expect(screen.getByRole('heading', { name: "Products I've built" })).toBeInTheDocument();
