@@ -97,6 +97,8 @@ const BooksSection = () => {
           scroll-snap-type: x mandatory;
           -webkit-overflow-scrolling: touch;
           scrollbar-width: none;
+          -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
         }
         .tp-books-scroll::-webkit-scrollbar {
           display: none;
@@ -201,6 +203,10 @@ const BooksSection = () => {
           }
           .tp-books-headline {
             font-size: 29px;
+          }
+          .tp-books-scroll {
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 42px, #000 calc(100% - 42px), transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 42px, #000 calc(100% - 42px), transparent 100%);
           }
           .tp-books-row {
             gap: 22px;
