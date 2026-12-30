@@ -497,7 +497,6 @@ const Main = ({ theme }) => {
           display: flex;
           gap: 14px;
           align-items: center;
-          border-top: 1px solid var(--leaf-ln);
           padding: 12px 6px;
           text-decoration: none;
           color: var(--leaf-fg);
@@ -590,6 +589,13 @@ const Main = ({ theme }) => {
           }
           .tp-three-card.tp-three-card-mid {
             height: 640px;
+          }
+        }
+        @media (max-width: 600px) {
+          .tp-three-card-mid .tp-leaf-stage {
+            top: 50px;
+            transform: scale(0.85);
+            transform-origin: 50% 0;
           }
         }
         @container (max-width: 300px) {
