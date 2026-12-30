@@ -55,10 +55,6 @@ const Main = ({ theme }) => {
   };
 
   const imageSrc = theme?.toLowerCase() === 'dark' ? '/tp-black.png' : '/tp-light.png';
-  const pasteLogoSrc =
-    theme?.toLowerCase() === 'dark'
-      ? '/paste-logo-white-32d22a11.png'
-      : '/paste-logo-black-1ce179e3.png';
   const [imgLoaded, setImgLoaded] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const threeCardsRef = useRef(null);
@@ -406,6 +402,18 @@ const Main = ({ theme }) => {
         .tp-three-card-mid .tp-leaf-stage {
           top: 64px;
         }
+        @media (min-width: 901px) {
+          .tp-three-card-mid .tp-leaf-stage {
+            top: 42px;
+            transform: scale(0.9);
+            transform-origin: 50% 0;
+          }
+        }
+        @media (min-width: 901px) and (max-width: 1100px) {
+          .tp-three-card-mid .tp-leaf-stage {
+            transform: scale(0.8);
+          }
+        }
         .tp-leaf-axis {
           position: absolute;
           left: 50%;
@@ -522,23 +530,27 @@ const Main = ({ theme }) => {
           color: var(--leaf-fg);
         }
         .tp-leaf-logo {
-          width: 78px;
-          height: 40px;
+          width: 92px;
+          height: 44px;
           display: flex;
           align-items: center;
           justify-content: center;
           flex: none;
-          border-radius: 9px;
+          border-radius: 10px;
+          background: #141414;
+          border: 1px solid transparent;
+          box-sizing: border-box;
+        }
+        .theme-dark .tp-leaf-logo {
+          border-color: var(--leaf-ln);
         }
         .tp-leaf-logo img {
-          max-width: 100%;
-          max-height: 100%;
+          max-width: 68px;
+          max-height: 28px;
+          width: auto;
+          height: auto;
           object-fit: contain;
           display: block;
-        }
-        .theme-light .tp-leaf-chip {
-          background: #141414;
-          padding: 5px 8px;
         }
         .tp-leaf-row-title {
           margin: 0;
@@ -916,7 +928,7 @@ const Main = ({ theme }) => {
                 rel="noopener noreferrer"
                 className="tp-leaf-row"
               >
-                <span className="tp-leaf-logo tp-leaf-chip">
+                <span className="tp-leaf-logo">
                   <img
                     src="/leaf/logo-remake.png"
                     alt="ReMake"
@@ -938,7 +950,7 @@ const Main = ({ theme }) => {
               >
                 <span className="tp-leaf-logo">
                   <img
-                    src={pasteLogoSrc}
+                    src="/paste-logo-white-32d22a11.png"
                     alt="PASTE"
                     loading="lazy"
                   />
