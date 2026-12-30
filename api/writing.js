@@ -41,7 +41,7 @@ function stripTagsAndNormalize(html) {
 
 function extractArticleItems(html) {
   const results = [];
-  const itemSplit = html.split(/<(?=[a-z]+[^>]*\bclass="[^"]*\barticle-item\b[^"]*")/i);
+  const itemSplit = html.split(/class="article-item"/i);
 
   for (let i = 1; i < itemSplit.length && results.length < 6; i += 1) {
     const block = itemSplit[i];

@@ -313,6 +313,12 @@ const WritingSection = () => {
           background: #ffffff;
           color: #050505;
         }
+        .tp-writing-palette-0 { --s1: #c9a8ff; --s2: #6d4cff; --s3: #ffd9a0; }
+        .tp-writing-palette-1 { --s1: #ffc0a0; --s2: #ff8a5a; --s3: #ffd9c0; }
+        .tp-writing-palette-2 { --s1: #8a3cf0; --s2: #c02bd6; --s3: #ffc24a; }
+        .tp-writing-palette-3 { --s1: #4a8cff; --s2: #2a5bd7; --s3: #2fd0b0; }
+        .tp-writing-sphere-lg { width: 52%; top: 11%; left: 24%; right: auto; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95), var(--s1) 32%, var(--s2) 66%, var(--s3) 100%); box-shadow: 0 30px 60px rgba(0,0,0,.18); }
+        .tp-writing-sphere-sm { width: 10%; top: 18%; left: 14%; background: radial-gradient(circle at 30% 30%, #fff, var(--s2)); box-shadow: none; }
         @media (max-width: 600px) {
           .tp-writing-section {
             padding: 56px 16px 68px;
