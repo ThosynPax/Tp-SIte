@@ -314,11 +314,7 @@ const PodcastSection = () => {
           display: block;
         }
         .tp-pod-line2 {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 12px;
-          flex-wrap: wrap;
+          display: block;
           margin-top: 8px;
         }
         .tp-pod-learning {
@@ -327,8 +323,12 @@ const PodcastSection = () => {
         .tp-pod-mic {
           width: 34px;
           height: 38px;
-          flex: none;
           display: inline-block;
+          vertical-align: -4px;
+          margin-left: 12px;
+        }
+        .theme-dark .tp-pod-mic path {
+          stroke: #ffffff;
         }
         .tp-pod-sub {
           font-family: 'Space Mono', monospace;
@@ -615,7 +615,7 @@ const PodcastSection = () => {
         }
       `}</style>
 
-      <header className="tp-pod-header">
+      <div className="tp-pod-header">
         <h2 className="tp-pod-headline">
           <span className="tp-pod-line1">
             <span>The Product Lab</span>
@@ -625,35 +625,36 @@ const PodcastSection = () => {
             <span>Conversations</span>
           </span>
           <span className="tp-pod-line2">
-            <span>
-              The Business of <span className="tp-pod-learning">Learning</span>
+            The Business of{' '}
+            <span style={{ whiteSpace: 'nowrap' }}>
+              <span className="tp-pod-learning">Learning</span>
+              <svg
+                className="tp-pod-mic"
+                viewBox="0 0 36 40"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect x="12" y="2" width="12" height="20" rx="6" fill="var(--pod-olive-text)" />
+                <path
+                  d="M7 17v3a11 11 0 0 0 22 0v-3"
+                  stroke="#071B34"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M18 31v6M12 37h12"
+                  stroke="#071B34"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                />
+              </svg>
             </span>
-            <svg
-              className="tp-pod-mic"
-              viewBox="0 0 36 40"
-              fill="none"
-              aria-hidden="true"
-            >
-              <rect x="12" y="2" width="12" height="20" rx="6" fill="var(--pod-olive-text)" />
-              <path
-                d="M7 17v3a11 11 0 0 0 22 0v-3"
-                stroke="#071B34"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-              />
-              <path
-                d="M18 31v6M12 37h12"
-                stroke="#071B34"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-              />
-            </svg>
           </span>
         </h2>
         <p className="tp-pod-sub">
           How do people learn skills that actually stick, and how do you build a business around that?
         </p>
-      </header>
+      </div>
 
       {hasError ? (
         <div className="tp-pod-fallback">
