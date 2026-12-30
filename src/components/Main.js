@@ -4,6 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import '../App.css';
 import useSEO from '../hooks/useSEO';
 import PodcastSection from './PodcastSection';
+import YouTubeSection from './YouTubeSection';
 
 const HERO_EASE = [0.22, 1, 0.36, 1];
 const HERO_HEADLINE_LINES = [
@@ -1213,6 +1214,8 @@ const Main = ({ theme }) => {
       </section>
 
       <PodcastSection />
+
+      <YouTubeSection />
 
       <div className="wrapper" style={{ paddingTop: '3.5rem' }}>
         <div className="full-width-black">
