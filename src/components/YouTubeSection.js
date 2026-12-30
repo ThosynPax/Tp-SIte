@@ -37,21 +37,8 @@ function useRevealOnce(ref, threshold = 0.1) {
     );
     observer.observe(el);
 
-    const checkInView = () => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.95 && rect.bottom >= 0) {
-        trigger();
-        observer.disconnect();
-      }
-    };
-
-    window.addEventListener('scroll', checkInView, { passive: true });
-    const fallbackTimer = window.setTimeout(trigger, 2800);
-
     return () => {
       observer.disconnect();
-      window.removeEventListener('scroll', checkInView);
-      window.clearTimeout(fallbackTimer);
     };
   }, [ref, threshold, shouldReduceMotion, revealed]);
 

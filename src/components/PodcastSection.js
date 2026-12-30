@@ -37,21 +37,8 @@ function useRevealOnce(ref, threshold = 0.1) {
     );
     observer.observe(el);
 
-    const checkInView = () => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.95 && rect.bottom >= 0) {
-        trigger();
-        observer.disconnect();
-      }
-    };
-
-    window.addEventListener('scroll', checkInView, { passive: true });
-    const fallbackTimer = window.setTimeout(trigger, 2800);
-
     return () => {
       observer.disconnect();
-      window.removeEventListener('scroll', checkInView);
-      window.clearTimeout(fallbackTimer);
     };
   }, [ref, threshold, shouldReduceMotion, revealed]);
 
@@ -197,11 +184,10 @@ const PodcastSection = () => {
   const audioRef = useRef(null);
   const sectionRef = useRef(null);
   const playerBoxRef = useRef(null);
-  const pastGridRef = useRef(null);
   const pendingAutoPlayRef = useRef(false);
   const shouldReduceMotion = useReducedMotion();
   const sectionRevealed = useRevealOnce(sectionRef, 0.08);
-  const pastRevealed = useRevealOnce(pastGridRef, 0.08);
+  const hasIntersectionObserver = typeof IntersectionObserver !== 'undefined';
 
   useEffect(() => {
     let active = true;
@@ -772,7 +758,7 @@ const PodcastSection = () => {
               All releases →
             </Link>
           </motion.div>
-          <div className="tp-pod-grid" ref={pastGridRef} aria-hidden="true">
+          <div className="tp-pod-grid" aria-hidden="true">
             {Array.from({ length: 6 }).map((_, idx) => (
               <div key={`pod-skel-${idx}`} className="tp-pod-card">
                 <div className="tp-pod-card-cover tp-pod-placeholder-box" />
@@ -863,7 +849,7 @@ const PodcastSection = () => {
             </Link>
           </motion.div>
 
-          <div className="tp-pod-grid" ref={pastGridRef}>
+          <div className="tp-pod-grid">
             {pastEpisodes.map((ep, idx) => {
               const fallbackCover =
                 idx % 2 === 0 ? '/podcast/cover-navy.jpg' : '/podcast/cover-olive.jpg';
@@ -877,8 +863,27 @@ const PodcastSection = () => {
                   className="tp-pod-card"
                   onClick={() => handleSelectPastEpisode(idx)}
                   aria-label={`Play ${ep.title}`}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 70 }}
-                  animate={pastRevealed || shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 70 }}
+                  initial={
+                    shouldReduceMotion || !hasIntersectionObserver
+                      ? false
+                      : { opacity: 0, y: 70 }
+                  }
+                  animate={
+                    shouldReduceMotion || !hasIntersectionObserver
+                      ? { opacity: 1, y: 0 }
+                      : undefined
+                  }
+                  whileInView={
+                    shouldReduceMotion || !hasIntersectionObserver
+                      ? undefined
+                      : { opacity: 1, y: 0 }
+                  }
+                  viewport={{ once: true, amount: 0.08 }}
+                  whileHover={
+                    shouldReduceMotion
+                      ? undefined
+                      : { y: -2, transition: { duration: 0.18, ease: PODCAST_EASE } }
+                  }
                   transition={{ duration: 0.85, delay: idx * 0.11, ease: PODCAST_EASE }}
                 >
                   <div className="tp-pod-card-cover">
