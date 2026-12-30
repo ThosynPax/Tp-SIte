@@ -313,13 +313,6 @@ const PodcastSection = () => {
           object-fit: cover;
           display: block;
         }
-        .tp-pod-line2 {
-          display: block;
-          margin-top: 8px;
-        }
-        .tp-pod-learning {
-          color: var(--pod-olive-text);
-        }
         .tp-pod-mic {
           width: 34px;
           height: 38px;
@@ -622,12 +615,8 @@ const PodcastSection = () => {
             <span className="tp-pod-pill">
               <img src="/podcast/headline-pill.jpg" alt="" />
             </span>
-            <span>Conversations</span>
-          </span>
-          <span className="tp-pod-line2">
-            The Business of{' '}
             <span style={{ whiteSpace: 'nowrap' }}>
-              <span className="tp-pod-learning">Learning</span>
+              Conversations
               <svg
                 className="tp-pod-mic"
                 viewBox="0 0 36 40"
