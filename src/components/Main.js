@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import '../App.css';
 import useSEO from '../hooks/useSEO';
+import PodcastSection from './PodcastSection';
 
 // Single source for the homepage hero portrait — swap this constant to change the image.
 const HERO_PORTRAIT_SRC = '/tp-black.png';
@@ -1018,6 +1019,8 @@ const Main = ({ theme }) => {
           </a>
         </div>
       </section>
+
+      <PodcastSection />
 
       <div className="wrapper" style={{ paddingTop: '3.5rem' }}>
         <div className="full-width-black">
