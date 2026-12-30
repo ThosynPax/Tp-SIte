@@ -1,11 +1,89 @@
 import { Link } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import '../App.css';
 import useSEO from '../hooks/useSEO';
 import PodcastSection from './PodcastSection';
 
-// Single source for the homepage hero portrait — swap this constant to change the image.
+const HERO_EASE = [0.22, 1, 0.36, 1];
+const HERO_HEADLINE_LINES = [
+  'I build tech products',
+  'and teach people how to',
+  'build their own.',
+];
+const INTRO_COPY =
+  'I build digital products, teach people technical skills, and help them grow careers in technology. I also work with businesses and founders to turn ideas into practical products.';
+const INTRO_WORDS = INTRO_COPY.split(' ');
+
+function useRevealOnce(ref, threshold = 0.12) {
+  const shouldReduceMotion = useReducedMotion();
+  const [revealed, setRevealed] = useState(Boolean(shouldReduceMotion));
+
+  useEffect(() => {
+    if (shouldReduceMotion || revealed) {
+      setRevealed(true);
+      return undefined;
+    }
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setRevealed(true);
+      return undefined;
+    }
+
+    let done = false;
+    const trigger = () => {
+      if (done) return;
+      done = true;
+      setRevealed(true);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          trigger();
+          observer.disconnect();
+        }
+      },
+      { threshold }
+    );
+    observer.observe(el);
+
+    const checkInView = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.95 && rect.bottom >= 0) {
+        trigger();
+        observer.disconnect();
+      }
+    };
+
+    window.addEventListener('scroll', checkInView, { passive: true });
+    const fallbackTimer = window.setTimeout(trigger, 2800);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', checkInView);
+      window.clearTimeout(fallbackTimer);
+    };
+  }, [ref, threshold, shouldReduceMotion, revealed]);
+
+  return revealed;
+}
+
+function ScrollWord({ word, index, total, progress, reduceMotion }) {
+  const start = (index / total) * 0.72;
+  const end = Math.min(1, start + 0.28);
+  const opacity = useTransform(progress, [start, end], [0.16, 1]);
+
+  if (reduceMotion) {
+    return <span>{word}</span>;
+  }
+
+  return (
+    <motion.span style={{ opacity, display: 'inline-block' }}>
+      {word}
+    </motion.span>
+  );
+}
 const HERO_PORTRAIT_SRC = '/tp-black.png';
 
 const LEFT_FAN_IMAGES = ['/leaf/build-1.jpg', '/leaf/build-2.jpg', '/leaf/build-3.jpg'];
@@ -56,9 +134,19 @@ const Main = ({ theme }) => {
   };
 
   const imageSrc = theme?.toLowerCase() === 'dark' ? '/tp-black.png' : '/tp-light.png';
+  const pasteLogoSrc =
+    theme?.toLowerCase() === 'dark'
+      ? '/paste-logo-white-32d22a11.png'
+      : '/paste-logo-black-1ce179e3.png';
   const [imgLoaded, setImgLoaded] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const threeCardsRef = useRef(null);
+  const introRef = useRef(null);
+  const cardsRevealed = useRevealOnce(threeCardsRef, 0.1);
+  const { scrollYProgress: introScrollProgress } = useScroll({
+    target: introRef,
+    offset: ['start end', 'center center'],
+  });
 
   useEffect(() => {
     const root = threeCardsRef.current;
@@ -197,6 +285,13 @@ const Main = ({ theme }) => {
           margin: 0 0 1.75rem 0;
           max-width: 18ch;
         }
+        .tp-hero-line-mask {
+          display: block;
+          overflow: hidden;
+        }
+        .tp-hero-block-mobile {
+          display: none;
+        }
         .tp-split-hero-btn {
           display: inline-block;
           background-color: #ffffff;
@@ -268,6 +363,13 @@ const Main = ({ theme }) => {
           .tp-split-hero-title {
             font-size: clamp(1.65rem, 6.5vw, 2.25rem);
             margin-bottom: 1.5rem;
+          }
+          .tp-hero-lines-desktop {
+            display: none;
+          }
+          .tp-hero-block-mobile {
+            display: block;
+            overflow: hidden;
           }
           .tp-split-hero-contact {
             margin-top: 2.25rem;
@@ -537,12 +639,7 @@ const Main = ({ theme }) => {
           justify-content: center;
           flex: none;
           border-radius: 10px;
-          background: #141414;
-          border: 1px solid transparent;
           box-sizing: border-box;
-        }
-        .theme-dark .tp-leaf-logo {
-          border-color: var(--leaf-ln);
         }
         .tp-leaf-logo img {
           max-width: 68px;
@@ -551,6 +648,9 @@ const Main = ({ theme }) => {
           height: auto;
           object-fit: contain;
           display: block;
+        }
+        .theme-light .tp-leaf-logo-remake {
+          filter: brightness(0);
         }
         .tp-leaf-row-title {
           margin: 0;
@@ -796,16 +896,66 @@ const Main = ({ theme }) => {
         <div className="tp-split-hero-left">
           <div className="tp-split-hero-top">
             <h1 className="tp-split-hero-title">
-              I build tech products and teach people how to build their own.
+              <span className="tp-sr-only">
+                I build tech products and teach people how to build their own.
+              </span>
+              <span className="tp-hero-lines-desktop" aria-hidden="true">
+                {HERO_HEADLINE_LINES.map((line, i) => (
+                  <span key={line} className="tp-hero-line-mask">
+                    <motion.span
+                      style={{ display: 'block' }}
+                      initial={shouldReduceMotion ? false : { y: '110%' }}
+                      animate={{ y: '0%' }}
+                      transition={{
+                        duration: 0.9,
+                        delay: 0.25 + i * 0.14,
+                        ease: HERO_EASE,
+                      }}
+                    >
+                      {line}
+                    </motion.span>
+                  </span>
+                ))}
+              </span>
+              <span className="tp-hero-block-mobile" aria-hidden="true">
+                <motion.span
+                  style={{ display: 'block' }}
+                  initial={shouldReduceMotion ? false : { y: '100%' }}
+                  animate={{ y: '0%' }}
+                  transition={{
+                    duration: 0.9,
+                    delay: 0.25,
+                    ease: HERO_EASE,
+                  }}
+                >
+                  I build tech products and teach people how to build their own.
+                </motion.span>
+              </span>
             </h1>
-            <button
+            <motion.button
               type="button"
               className="tp-split-hero-btn"
               onClick={scrollToIntro}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.7,
+                delay: 0.9,
+                ease: HERO_EASE,
+              }}
             >
               Start here
-            </button>
-            <p className="tp-split-hero-contact">
+            </motion.button>
+            <motion.p
+              className="tp-split-hero-contact"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.7,
+                delay: 1.1,
+                ease: HERO_EASE,
+              }}
+            >
               Fastest way to reach me is{' '}
               <a
                 href="https://instagram.com/thosynpax"
@@ -819,17 +969,23 @@ const Main = ({ theme }) => {
               <a href="mailto:me@thosynpax.com" className="tp-split-hero-link">
                 email
               </a>
-            </p>
+            </motion.p>
           </div>
         </div>
 
         <div className="tp-split-hero-right">
-          <img
+          <motion.img
             src={HERO_PORTRAIT_SRC}
             alt="Thosyn Pax"
             className="tp-split-hero-img"
             loading="eager"
             fetchpriority="high"
+            initial={shouldReduceMotion ? false : { scale: 1.09 }}
+            animate={{ scale: 1 }}
+            transition={{
+              duration: 2.6,
+              ease: HERO_EASE,
+            }}
           />
         </div>
       </section>
@@ -837,8 +993,22 @@ const Main = ({ theme }) => {
       {/* ── BELOW-HERO INTRO ── */}
       <section id="homepage-intro" className="tp-below-hero-intro" aria-label="About intro">
         <div className="tp-below-hero-intro-inner">
-          <p className="tp-below-hero-copy">
-            I build digital products, teach people technical skills, and help them grow careers in technology. I also work with businesses and founders to turn ideas into practical products.
+          <p className="tp-below-hero-copy" ref={introRef}>
+            <span className="tp-sr-only">{INTRO_COPY}</span>
+            <span aria-hidden="true">
+              {INTRO_WORDS.map((word, idx) => (
+                <span key={`${word}-${idx}`}>
+                  <ScrollWord
+                    word={word}
+                    index={idx}
+                    total={INTRO_WORDS.length}
+                    progress={introScrollProgress}
+                    reduceMotion={shouldReduceMotion}
+                  />
+                  {idx < INTRO_WORDS.length - 1 ? ' ' : ''}
+                </span>
+              ))}
+            </span>
           </p>
           <Link to="/about" className="tp-below-hero-link">
             Learn more
@@ -849,174 +1019,196 @@ const Main = ({ theme }) => {
       {/* ── THREE-CARD SECTION (LEAF FAN) ── */}
       <section className="tp-three-cards-section" ref={threeCardsRef} aria-label="Highlights">
         <div className="tp-three-cards-grid">
-          <Link to="/work" className="tp-three-card tp-three-card-link">
-            <span className="tp-three-card-arrow" aria-hidden="true">↗</span>
-            <h2 className="tp-three-card-title">Build with me</h2>
-            <p className="tp-three-card-desc">
-              I help founders and small teams turn ideas into working products.
-            </p>
-            <span className="tp-sr-only">
-              Tools: React, GitHub, Vercel, Android, iOS, Figma, Node.js, Docker, Antigravity
-            </span>
-
-            <div className="tp-leaf-stage" aria-hidden="true">
-              <div className="tp-leaf-axis">
-                {Array.from({ length: 12 }).map((_, i) => {
-                  const src = LEFT_FAN_IMAGES[i % LEFT_FAN_IMAGES.length];
-                  return (
-                    <div key={`l-blade-${i}`} className="tp-leaf-blade" style={{ '--a': `${(i * 360) / 12}deg` }}>
-                      <img src={src} alt="" loading="lazy" />
-                      <img className="tp-leaf-bk" src={src} alt="" loading="lazy" />
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="tp-leaf-pills" aria-hidden="true">
-              {LEFT_PILLS.map((pill) => (
-                <span
-                  key={pill.label}
-                  className={`tp-leaf-pill ${pill.variant}`}
-                  data-delay={pill.d}
-                  style={{
-                    left: pill.left,
-                    bottom: pill.bottom,
-                    '--r': pill.r,
-                  }}
-                >
-                  {pill.label}
-                </span>
-              ))}
-            </div>
-          </Link>
-
-          <div className="tp-three-card tp-three-card-mid">
-            <h2 className="tp-three-card-title">Products I&apos;ve built</h2>
-
-            <div className="tp-leaf-stage" aria-hidden="true">
-              <div className="tp-leaf-axis">
-                {Array.from({ length: 16 }).map((_, i) => {
-                  const src = MID_FAN_IMAGES[i % MID_FAN_IMAGES.length];
-                  return (
-                    <div key={`m-blade-${i}`} className="tp-leaf-blade" style={{ '--a': `${(i * 360) / 16}deg` }}>
-                      <img src={src} alt="" loading="lazy" />
-                      <img className="tp-leaf-bk" src={src} alt="" loading="lazy" />
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="tp-leaf-rows">
-              <a
-                href="https://trykarpture.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="tp-leaf-row"
-              >
-                <span className="tp-leaf-logo">
-                  <img
-                    src="https://trykarpture.com/icons/icon128.png"
-                    alt="Karpture"
-                    loading="lazy"
-                  />
-                </span>
-                <div className="tp-leaf-row-body">
-                  <h3 className="tp-leaf-row-title">Karpture</h3>
-                  <p className="tp-leaf-row-desc">Save and find what you copy.</p>
-                </div>
-                <span className="tp-leaf-row-arrow" aria-hidden="true">↗</span>
-              </a>
-
-              <a
-                href="https://remake.thosynpax.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="tp-leaf-row"
-              >
-                <span className="tp-leaf-logo">
-                  <img
-                    src="/leaf/logo-remake.png"
-                    alt="ReMake"
-                    loading="lazy"
-                  />
-                </span>
-                <div className="tp-leaf-row-body">
-                  <h3 className="tp-leaf-row-title">ReMake</h3>
-                  <p className="tp-leaf-row-desc">Funding and free resources for builders.</p>
-                </div>
-                <span className="tp-leaf-row-arrow" aria-hidden="true">↗</span>
-              </a>
-
-              <a
-                href="https://www.withpaste.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="tp-leaf-row"
-              >
-                <span className="tp-leaf-logo">
-                  <img
-                    src="/paste-logo-white-32d22a11.png"
-                    alt="PASTE"
-                    loading="lazy"
-                  />
-                </span>
-                <div className="tp-leaf-row-body">
-                  <h3 className="tp-leaf-row-title">PASTE</h3>
-                  <p className="tp-leaf-row-desc">Practical tech training.</p>
-                </div>
-                <span className="tp-leaf-row-arrow" aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-
-          <a
-            href="https://www.withpaste.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="tp-three-card tp-three-card-link"
+          <motion.div
+            style={{ minWidth: 0 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 90 }}
+            animate={cardsRevealed || shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 90 }}
+            transition={{ duration: 0.9, delay: 0, ease: HERO_EASE }}
           >
-            <span className="tp-three-card-arrow" aria-hidden="true">↗</span>
-            <h2 className="tp-three-card-title">Learn with me</h2>
-            <p className="tp-three-card-desc">
-              Practice real tech skills at PASTE.
-            </p>
-            <span className="tp-sr-only">
-              Skills: Product Management, Coding, Design, Cyber Security, Data Analytics, YouTube
-            </span>
+            <Link to="/work" className="tp-three-card tp-three-card-link">
+              <span className="tp-three-card-arrow" aria-hidden="true">↗</span>
+              <h2 className="tp-three-card-title">Build with me</h2>
+              <p className="tp-three-card-desc">
+                I help founders and small teams turn ideas into working products.
+              </p>
+              <span className="tp-sr-only">
+                Tools: React, GitHub, Vercel, Android, iOS, Figma, Node.js, Docker, Antigravity
+              </span>
 
-            <div className="tp-leaf-stage" aria-hidden="true">
-              <div className="tp-leaf-axis">
-                {Array.from({ length: 12 }).map((_, i) => {
-                  const src = RIGHT_FAN_IMAGES[i % RIGHT_FAN_IMAGES.length];
-                  return (
-                    <div key={`r-blade-${i}`} className="tp-leaf-blade" style={{ '--a': `${(i * 360) / 12}deg` }}>
-                      <img src={src} alt="" loading="lazy" />
-                      <img className="tp-leaf-bk" src={src} alt="" loading="lazy" />
-                    </div>
-                  );
-                })}
+              <div className="tp-leaf-stage" aria-hidden="true">
+                <div className="tp-leaf-axis">
+                  {Array.from({ length: 12 }).map((_, i) => {
+                    const src = LEFT_FAN_IMAGES[i % LEFT_FAN_IMAGES.length];
+                    return (
+                      <div key={`l-blade-${i}`} className="tp-leaf-blade" style={{ '--a': `${(i * 360) / 12}deg` }}>
+                        <img src={src} alt="" loading="lazy" />
+                        <img className="tp-leaf-bk" src={src} alt="" loading="lazy" />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="tp-leaf-pills" aria-hidden="true">
+                {LEFT_PILLS.map((pill) => (
+                  <span
+                    key={pill.label}
+                    className={`tp-leaf-pill ${pill.variant}`}
+                    data-delay={pill.d}
+                    style={{
+                      left: pill.left,
+                      bottom: pill.bottom,
+                      '--r': pill.r,
+                    }}
+                  >
+                    {pill.label}
+                  </span>
+                ))}
+              </div>
+            </Link>
+          </motion.div>
+
+          <motion.div
+            style={{ minWidth: 0 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 90 }}
+            animate={cardsRevealed || shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 90 }}
+            transition={{ duration: 0.9, delay: 0.16, ease: HERO_EASE }}
+          >
+            <div className="tp-three-card tp-three-card-mid">
+              <h2 className="tp-three-card-title">Products I&apos;ve built</h2>
+
+              <div className="tp-leaf-stage" aria-hidden="true">
+                <div className="tp-leaf-axis">
+                  {Array.from({ length: 16 }).map((_, i) => {
+                    const src = MID_FAN_IMAGES[i % MID_FAN_IMAGES.length];
+                    return (
+                      <div key={`m-blade-${i}`} className="tp-leaf-blade" style={{ '--a': `${(i * 360) / 16}deg` }}>
+                        <img src={src} alt="" loading="lazy" />
+                        <img className="tp-leaf-bk" src={src} alt="" loading="lazy" />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="tp-leaf-rows">
+                <a
+                  href="https://trykarpture.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tp-leaf-row"
+                >
+                  <span className="tp-leaf-logo">
+                    <img
+                      src="https://trykarpture.com/icons/icon128.png"
+                      alt="Karpture"
+                      loading="lazy"
+                    />
+                  </span>
+                  <div className="tp-leaf-row-body">
+                    <h3 className="tp-leaf-row-title">Karpture</h3>
+                    <p className="tp-leaf-row-desc">Save and find what you copy.</p>
+                  </div>
+                  <span className="tp-leaf-row-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a
+                  href="https://remake.thosynpax.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tp-leaf-row"
+                >
+                  <span className="tp-leaf-logo">
+                    <img
+                      src="/leaf/logo-remake.png"
+                      alt="ReMake"
+                      className="tp-leaf-logo-remake"
+                      loading="lazy"
+                    />
+                  </span>
+                  <div className="tp-leaf-row-body">
+                    <h3 className="tp-leaf-row-title">ReMake</h3>
+                    <p className="tp-leaf-row-desc">Funding and free resources for builders.</p>
+                  </div>
+                  <span className="tp-leaf-row-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a
+                  href="https://www.withpaste.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tp-leaf-row"
+                >
+                  <span className="tp-leaf-logo">
+                    <img
+                      src={pasteLogoSrc}
+                      alt="PASTE"
+                      loading="lazy"
+                    />
+                  </span>
+                  <div className="tp-leaf-row-body">
+                    <h3 className="tp-leaf-row-title">PASTE</h3>
+                    <p className="tp-leaf-row-desc">Practical tech training.</p>
+                  </div>
+                  <span className="tp-leaf-row-arrow" aria-hidden="true">↗</span>
+                </a>
               </div>
             </div>
+          </motion.div>
 
-            <div className="tp-leaf-pills" aria-hidden="true">
-              {RIGHT_PILLS.map((pill) => (
-                <span
-                  key={pill.label}
-                  className={`tp-leaf-pill ${pill.variant}`}
-                  data-delay={pill.d}
-                  style={{
-                    left: pill.left,
-                    bottom: pill.bottom,
-                    '--r': pill.r,
-                  }}
-                >
-                  {pill.label}
-                </span>
-              ))}
-            </div>
-          </a>
+          <motion.div
+            style={{ minWidth: 0 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 90 }}
+            animate={cardsRevealed || shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 90 }}
+            transition={{ duration: 0.9, delay: 0.32, ease: HERO_EASE }}
+          >
+            <a
+              href="https://www.withpaste.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tp-three-card tp-three-card-link"
+            >
+              <span className="tp-three-card-arrow" aria-hidden="true">↗</span>
+              <h2 className="tp-three-card-title">Learn with me</h2>
+              <p className="tp-three-card-desc">
+                Practice real tech skills at PASTE.
+              </p>
+              <span className="tp-sr-only">
+                Skills: Product Management, Coding, Design, Cyber Security, Data Analytics, YouTube
+              </span>
+
+              <div className="tp-leaf-stage" aria-hidden="true">
+                <div className="tp-leaf-axis">
+                  {Array.from({ length: 12 }).map((_, i) => {
+                    const src = RIGHT_FAN_IMAGES[i % RIGHT_FAN_IMAGES.length];
+                    return (
+                      <div key={`r-blade-${i}`} className="tp-leaf-blade" style={{ '--a': `${(i * 360) / 12}deg` }}>
+                        <img src={src} alt="" loading="lazy" />
+                        <img className="tp-leaf-bk" src={src} alt="" loading="lazy" />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="tp-leaf-pills" aria-hidden="true">
+                {RIGHT_PILLS.map((pill) => (
+                  <span
+                    key={pill.label}
+                    className={`tp-leaf-pill ${pill.variant}`}
+                    data-delay={pill.d}
+                    style={{
+                      left: pill.left,
+                      bottom: pill.bottom,
+                      '--r': pill.r,
+                    }}
+                  >
+                    {pill.label}
+                  </span>
+                ))}
+              </div>
+            </a>
+          </motion.div>
         </div>
       </section>
 

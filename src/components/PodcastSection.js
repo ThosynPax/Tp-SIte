@@ -1,6 +1,62 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+
+const PODCAST_EASE = [0.22, 1, 0.36, 1];
+
+function useRevealOnce(ref, threshold = 0.1) {
+  const shouldReduceMotion = useReducedMotion();
+  const [revealed, setRevealed] = useState(Boolean(shouldReduceMotion));
+
+  useEffect(() => {
+    if (shouldReduceMotion || revealed) {
+      setRevealed(true);
+      return undefined;
+    }
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setRevealed(true);
+      return undefined;
+    }
+
+    let done = false;
+    const trigger = () => {
+      if (done) return;
+      done = true;
+      setRevealed(true);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          trigger();
+          observer.disconnect();
+        }
+      },
+      { threshold }
+    );
+    observer.observe(el);
+
+    const checkInView = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.95 && rect.bottom >= 0) {
+        trigger();
+        observer.disconnect();
+      }
+    };
+
+    window.addEventListener('scroll', checkInView, { passive: true });
+    const fallbackTimer = window.setTimeout(trigger, 2800);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', checkInView);
+      window.clearTimeout(fallbackTimer);
+    };
+  }, [ref, threshold, shouldReduceMotion, revealed]);
+
+  return revealed;
+}
 
 const PODCAST_RSS_URL = 'https://anchor.fm/s/ef8b43dc/podcast/rss';
 const SPOTIFY_SHOW_URL = 'https://open.spotify.com/show/6fCxwjIOauwOpBrmlgqODB';
@@ -139,9 +195,13 @@ const PodcastSection = () => {
   const [duration, setDuration] = useState(0);
 
   const audioRef = useRef(null);
+  const sectionRef = useRef(null);
   const playerBoxRef = useRef(null);
+  const pastGridRef = useRef(null);
   const pendingAutoPlayRef = useRef(false);
   const shouldReduceMotion = useReducedMotion();
+  const sectionRevealed = useRevealOnce(sectionRef, 0.08);
+  const pastRevealed = useRevealOnce(pastGridRef, 0.08);
 
   useEffect(() => {
     let active = true;
@@ -256,7 +316,11 @@ const PodcastSection = () => {
   const progressPercent = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
-    <section className="tp-podcast-section" aria-label="The Product Lab Conversations Podcast">
+    <section
+      className="tp-podcast-section"
+      ref={sectionRef}
+      aria-label="The Product Lab Conversations Podcast"
+    >
       <style>{`
         .tp-podcast-section {
           --pod-fg: #0a0a0a;
@@ -270,6 +334,7 @@ const PodcastSection = () => {
           margin: 0 auto;
           padding: 40px 20px 28px;
           box-sizing: border-box;
+          overflow-x: clip;
           font-family: 'Space Mono', monospace;
           color: var(--pod-fg);
         }
@@ -609,19 +674,45 @@ const PodcastSection = () => {
       `}</style>
 
       <div className="tp-pod-header">
-        <h2 className="tp-pod-headline">
+        <motion.h2
+          className="tp-pod-headline"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 40 }}
+          animate={sectionRevealed || shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+          transition={{ duration: 1.0, ease: PODCAST_EASE }}
+        >
           <span className="tp-pod-line1">
             <span>The Product Lab</span>
-            <span className="tp-pod-pill">
+            <motion.span
+              className="tp-pod-pill"
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { clipPath: 'inset(0 50% 0 50% round 999px)' }
+              }
+              animate={
+                sectionRevealed || shouldReduceMotion
+                  ? { clipPath: 'inset(0 0% 0 0% round 999px)' }
+                  : { clipPath: 'inset(0 50% 0 50% round 999px)' }
+              }
+              transition={{ duration: 0.9, delay: 0.35, ease: PODCAST_EASE }}
+            >
               <img src="/podcast/headline-pill.jpg" alt="" />
-            </span>
+            </motion.span>
             <span style={{ whiteSpace: 'nowrap' }}>
               Conversations
-              <svg
+              <motion.svg
                 className="tp-pod-mic"
                 viewBox="0 0 36 40"
                 fill="none"
                 aria-hidden="true"
+                style={{ transformOrigin: '50% 80%' }}
+                initial={shouldReduceMotion ? false : { rotate: 0 }}
+                animate={
+                  sectionRevealed && !shouldReduceMotion
+                    ? { rotate: [0, -14, 10, -6, 3, 0] }
+                    : { rotate: 0 }
+                }
+                transition={{ duration: 1.4, delay: 0.55, ease: PODCAST_EASE }}
               >
                 <rect x="12" y="2" width="12" height="20" rx="6" fill="var(--pod-olive-text)" />
                 <path
@@ -636,13 +727,18 @@ const PodcastSection = () => {
                   strokeWidth="3.2"
                   strokeLinecap="round"
                 />
-              </svg>
+              </motion.svg>
             </span>
           </span>
-        </h2>
-        <p className="tp-pod-sub">
+        </motion.h2>
+        <motion.p
+          className="tp-pod-sub"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+          animate={sectionRevealed || shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.9, delay: 0.2, ease: PODCAST_EASE }}
+        >
           How do people learn skills that actually stick, and how do you build a business around that?
-        </p>
+        </motion.p>
       </div>
 
       {hasError ? (
@@ -658,14 +754,25 @@ const PodcastSection = () => {
         </div>
       ) : loading ? (
         <>
-          <div className="tp-pod-player tp-pod-placeholder-box" aria-hidden="true" />
-          <div className="tp-pod-past-head">
+          <motion.div
+            className="tp-pod-player tp-pod-placeholder-box"
+            aria-hidden="true"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 60 }}
+            animate={sectionRevealed || shouldReduceMotion ? { opacity: 0.7, y: 0 } : { opacity: 0, y: 60 }}
+            transition={{ duration: 0.9, delay: 0.35, ease: PODCAST_EASE }}
+          />
+          <motion.div
+            className="tp-pod-past-head"
+            initial={shouldReduceMotion ? false : { opacity: 0 }}
+            animate={sectionRevealed || shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: 0.8, delay: 0.45, ease: PODCAST_EASE }}
+          >
             <h3 className="tp-pod-past-title">Past episodes</h3>
             <Link to="/lab" className="tp-pod-all-link">
               All releases →
             </Link>
-          </div>
-          <div className="tp-pod-grid" aria-hidden="true">
+          </motion.div>
+          <div className="tp-pod-grid" ref={pastGridRef} aria-hidden="true">
             {Array.from({ length: 6 }).map((_, idx) => (
               <div key={`pod-skel-${idx}`} className="tp-pod-card">
                 <div className="tp-pod-card-cover tp-pod-placeholder-box" />
@@ -687,7 +794,13 @@ const PodcastSection = () => {
             onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
           />
 
-          <div className="tp-pod-player" ref={playerBoxRef}>
+          <motion.div
+            className="tp-pod-player"
+            ref={playerBoxRef}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 60 }}
+            animate={sectionRevealed || shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 60 }}
+            transition={{ duration: 0.9, delay: 0.35, ease: PODCAST_EASE }}
+          >
             <img
               src={activeCover}
               alt={activeEpisode?.title || 'Latest episode'}
@@ -736,16 +849,21 @@ const PodcastSection = () => {
                 </div>
               )}
             </div>
-          </div>
+          </motion.div>
 
-          <div className="tp-pod-past-head">
+          <motion.div
+            className="tp-pod-past-head"
+            initial={shouldReduceMotion ? false : { opacity: 0 }}
+            animate={sectionRevealed || shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: 0.8, delay: 0.45, ease: PODCAST_EASE }}
+          >
             <h3 className="tp-pod-past-title">Past episodes</h3>
             <Link to="/lab" className="tp-pod-all-link">
               All releases →
             </Link>
-          </div>
+          </motion.div>
 
-          <div className="tp-pod-grid">
+          <div className="tp-pod-grid" ref={pastGridRef}>
             {pastEpisodes.map((ep, idx) => {
               const fallbackCover =
                 idx % 2 === 0 ? '/podcast/cover-navy.jpg' : '/podcast/cover-olive.jpg';
@@ -753,12 +871,15 @@ const PodcastSection = () => {
               const cardMeta = [ep.dateLabel, ep.durationLabel].filter(Boolean).join(' · ');
 
               return (
-                <button
+                <motion.button
                   key={ep.id}
                   type="button"
                   className="tp-pod-card"
                   onClick={() => handleSelectPastEpisode(idx)}
                   aria-label={`Play ${ep.title}`}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 70 }}
+                  animate={pastRevealed || shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 70 }}
+                  transition={{ duration: 0.85, delay: idx * 0.11, ease: PODCAST_EASE }}
                 >
                   <div className="tp-pod-card-cover">
                     <img src={coverSrc} alt="" loading="lazy" />
@@ -769,7 +890,7 @@ const PodcastSection = () => {
                     <h4 className="tp-pod-card-title">{ep.title}</h4>
                   </div>
                   <p className="tp-pod-card-meta">{cardMeta}</p>
-                </button>
+                </motion.button>
               );
             })}
           </div>
