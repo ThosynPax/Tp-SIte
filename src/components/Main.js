@@ -350,7 +350,7 @@ const Main = ({ theme }) => {
         .tp-three-card {
           background: var(--leaf-card);
           border-radius: 16px;
-          height: 640px;
+          height: 560px;
           padding: 24px;
           position: relative;
           overflow: hidden;
@@ -397,14 +397,14 @@ const Main = ({ theme }) => {
           position: absolute;
           left: 0;
           right: 0;
-          top: 148px;
+          top: 132px;
           height: 270px;
           perspective: 1100px;
           perspective-origin: 50% 0%;
           pointer-events: none;
         }
         .tp-three-card-mid .tp-leaf-stage {
-          top: 88px;
+          top: 64px;
         }
         .tp-leaf-axis {
           position: absolute;
