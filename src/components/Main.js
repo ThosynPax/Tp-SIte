@@ -490,7 +490,36 @@ const Main = ({ theme }) => {
           gap: 14px;
           align-items: center;
           border-top: 1px solid var(--leaf-ln);
-          padding: 12px 2px;
+          padding: 12px 6px;
+          text-decoration: none;
+          color: var(--leaf-fg);
+          transition: background-color 0.2s ease;
+        }
+        .tp-leaf-row:hover {
+          background: #ebebed;
+        }
+        .theme-dark .tp-leaf-row:hover {
+          background: #1a1a1a;
+        }
+        .tp-leaf-row:focus-visible {
+          outline: 2px solid var(--leaf-fg);
+          outline-offset: 2px;
+        }
+        .tp-leaf-row-body {
+          flex: 1;
+          min-width: 0;
+        }
+        .tp-leaf-row-arrow {
+          flex: none;
+          margin-left: auto;
+          font-size: 18px;
+          line-height: 1;
+          color: var(--leaf-mut);
+          transition: color 0.2s ease;
+        }
+        .tp-leaf-row:hover .tp-leaf-row-arrow,
+        .tp-leaf-row:focus-visible .tp-leaf-row-arrow {
+          color: var(--leaf-fg);
         }
         .tp-leaf-logo {
           width: 78px;
@@ -861,7 +890,12 @@ const Main = ({ theme }) => {
             </div>
 
             <div className="tp-leaf-rows">
-              <div className="tp-leaf-row">
+              <a
+                href="https://trykarpture.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tp-leaf-row"
+              >
                 <span className="tp-leaf-logo">
                   <img
                     src="https://trykarpture.com/icons/icon128.png"
@@ -869,13 +903,19 @@ const Main = ({ theme }) => {
                     loading="lazy"
                   />
                 </span>
-                <div>
+                <div className="tp-leaf-row-body">
                   <h3 className="tp-leaf-row-title">Karpture</h3>
                   <p className="tp-leaf-row-desc">Save and find what you copy.</p>
                 </div>
-              </div>
+                <span className="tp-leaf-row-arrow" aria-hidden="true">↗</span>
+              </a>
 
-              <div className="tp-leaf-row">
+              <a
+                href="https://remake.thosynpax.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tp-leaf-row"
+              >
                 <span className="tp-leaf-logo tp-leaf-chip">
                   <img
                     src="/leaf/logo-remake.png"
@@ -883,13 +923,19 @@ const Main = ({ theme }) => {
                     loading="lazy"
                   />
                 </span>
-                <div>
+                <div className="tp-leaf-row-body">
                   <h3 className="tp-leaf-row-title">ReMake</h3>
                   <p className="tp-leaf-row-desc">Funding and free resources for builders.</p>
                 </div>
-              </div>
+                <span className="tp-leaf-row-arrow" aria-hidden="true">↗</span>
+              </a>
 
-              <div className="tp-leaf-row">
+              <a
+                href="https://www.withpaste.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tp-leaf-row"
+              >
                 <span className="tp-leaf-logo">
                   <img
                     src={pasteLogoSrc}
@@ -897,11 +943,12 @@ const Main = ({ theme }) => {
                     loading="lazy"
                   />
                 </span>
-                <div>
+                <div className="tp-leaf-row-body">
                   <h3 className="tp-leaf-row-title">PASTE</h3>
                   <p className="tp-leaf-row-desc">Practical tech training.</p>
                 </div>
-              </div>
+                <span className="tp-leaf-row-arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
 

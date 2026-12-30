@@ -169,6 +169,18 @@ describe('Homepage hero, header, and standalone pages', () => {
     expect(screen.getByText('Funding and free resources for builders.')).toBeInTheDocument();
     expect(screen.getByText('Practical tech training.')).toBeInTheDocument();
 
+    const karptureRow = screen.getByRole('link', { name: /Karpture/i });
+    expect(karptureRow).toHaveAttribute('href', 'https://trykarpture.com/');
+    expect(karptureRow).toHaveAttribute('target', '_blank');
+
+    const remakeRow = screen.getByRole('link', { name: /ReMake/i });
+    expect(remakeRow).toHaveAttribute('href', 'https://remake.thosynpax.com/');
+    expect(remakeRow).toHaveAttribute('target', '_blank');
+
+    const pasteRow = screen.getByRole('link', { name: /PASTE Practical tech training\./i });
+    expect(pasteRow).toHaveAttribute('href', 'https://www.withpaste.com/');
+    expect(pasteRow).toHaveAttribute('target', '_blank');
+
     const learnWithMe = screen.getByRole('link', { name: /Learn with me/i });
     expect(learnWithMe).toHaveAttribute('href', 'https://www.withpaste.com/');
     expect(learnWithMe).toHaveAttribute('target', '_blank');
