@@ -4,7 +4,6 @@ import Header from './components/Header';
 import Main from './components/Main';
 import Footer from './components/Footer';
 import LabHeader from './components/LabHeader';
-import LabFooter from './components/LabFooter';
 import Link from './components/Links';
 import Work from './components/Work';
 import Books from './components/Books';
@@ -64,7 +63,7 @@ const LayoutWrapper = ({ children, theme }) => {
     <div className={isLabPage ? `theme-lab` : (isResourcesPage ? `theme-dark` : `theme-${theme}`)}>
       {!(hideHeaderFooter || isResourcesPage) && (isLabPage ? <LabHeader /> : <Header />)}
       {children}
-      {!hideHeaderFooter && (isLabPage ? <LabFooter /> : <Footer />)}
+      {!hideHeaderFooter && <Footer />}
     </div>
   );
 };
