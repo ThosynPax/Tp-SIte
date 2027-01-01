@@ -49,7 +49,7 @@ function isAllowedHostname(verifiedHost, env) {
   if (!verifiedHost) return false;
   const allowedHosts = getAllowedHostnames(env);
   if (allowedHosts.has(verifiedHost)) return true;
-  if (verifiedHost.endsWith('.vercel.app')) return true;
+  if (verifiedHost.startsWith('tp-v5-') && verifiedHost.endsWith('-thosynpaxs-projects.vercel.app')) return true;
   return false;
 }
 

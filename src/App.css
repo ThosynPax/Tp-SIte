@@ -6832,3 +6832,22 @@ header.lab-header,
   color: var(--link-color);
   transform: translateY(-2px);
 }
+
+@media (max-width: 600px) {
+  .tp-split-hero .tp-split-hero-left { min-height: 0 !important; padding: 64px 24px 56px !important; }
+  .tp-split-hero .tp-split-hero-title { font-size: clamp(2.2rem, 11vw, 2.8rem) !important; line-height: 1.12 !important; max-width: none !important; }
+
+  .tp-podcast-section .tp-pod-pill { width: 160px !important; height: 52px !important; }
+
+  .tp-header .tp-header-inner { padding-left: 24px !important; padding-right: 24px !important; }
+  .tp-below-hero-intro .tp-below-hero-intro-inner,
+  .tp-three-cards-section,
+  .tp-podcast-section,
+  .tp-yt-section,
+  .tp-writing-section,
+  .tp-letter-section,
+  .tp-books-section .tp-books-head,
+  footer.tpf { padding-left: 24px !important; padding-right: 24px !important; }
+  .tp-three-cards-section .tp-three-card { padding-left: 20px !important; padding-right: 20px !important; }
+  .tp-letter-section .tp-letter-desc { text-wrap: balance; }
+}
