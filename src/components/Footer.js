@@ -59,7 +59,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="tpf-bottom">
-          <span>&copy; 2015 - {year} Thosyn Pax. All rights reserved.</span>
+          <span>&copy; 2015 - {year} Thosyn Pax. All rights reserved. (V8.0.0)</span>
           <span>TPL is a product of Afribreath LTD.</span>
         </div>
       </div>
