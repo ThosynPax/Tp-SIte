@@ -420,7 +420,7 @@ const Main = ({ theme }) => {
           width: 100%;
           max-width: 1240px;
           margin: 0 auto;
-          padding: 28px 20px;
+          padding: 28px 20px 56px;
           box-sizing: border-box;
           font-family: 'Space Mono', monospace;
           color: var(--leaf-fg);
@@ -673,7 +673,8 @@ const Main = ({ theme }) => {
             grid-template-columns: 1fr;
           }
           .tp-three-cards-section {
-            padding: 16px;
+            padding-left: 16px;
+            padding-right: 16px;
           }
           .tp-three-card {
             height: 590px;
@@ -683,6 +684,9 @@ const Main = ({ theme }) => {
           }
         }
         @media (max-width: 600px) {
+          .tp-three-cards-section {
+            padding: 16px 16px 32px;
+          }
           .tp-three-card-mid .tp-leaf-stage {
             top: 50px;
             transform: scale(0.85);

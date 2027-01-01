@@ -318,7 +318,7 @@ const PodcastSection = () => {
           width: 100%;
           max-width: 1240px;
           margin: 0 auto;
-          padding: 40px 20px 28px;
+          padding: 56px 20px 56px;
           box-sizing: border-box;
           overflow-x: clip;
           font-family: 'Space Mono', monospace;
@@ -618,10 +618,14 @@ const PodcastSection = () => {
         }
         @media (max-width: 900px) {
           .tp-podcast-section {
-            padding: 32px 16px 24px;
+            padding-left: 16px;
+            padding-right: 16px;
           }
         }
         @media (max-width: 600px) {
+          .tp-podcast-section {
+            padding: 32px 16px 32px;
+          }
           .tp-pod-line1 {
             flex-direction: column;
             gap: 14px;

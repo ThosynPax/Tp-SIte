@@ -172,7 +172,7 @@ const YouTubeSection = () => {
           width: 100%;
           max-width: 1240px;
           margin: 0 auto;
-          padding: 28px 20px 48px;
+          padding: 56px 20px 64px;
           box-sizing: border-box;
           overflow-x: clip;
           font-family: 'Space Mono', monospace;
@@ -339,10 +339,14 @@ const YouTubeSection = () => {
         }
         @media (max-width: 900px) {
           .tp-yt-section {
-            padding: 24px 16px 40px;
+            padding-left: 16px;
+            padding-right: 16px;
           }
         }
         @media (max-width: 600px) {
+          .tp-yt-section {
+            padding: 32px 16px 48px;
+          }
           .tp-yt-top {
             flex-direction: column;
             align-items: flex-start;
