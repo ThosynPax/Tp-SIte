@@ -38,7 +38,6 @@ const Footer = () => {
           <div className="tpf-col tpf-explore">
             <h4>Explore</h4>
             <Link to="/about">About</Link>
-            <Link to="/writing">Writing</Link>
             <Link to="/lab">The Lab</Link>
             <Link to="/lab/story">Lab Story</Link>
             <Link to="/lab/research">Research</Link>
