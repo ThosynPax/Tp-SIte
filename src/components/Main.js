@@ -7,6 +7,7 @@ import PodcastSection from './PodcastSection';
 import YouTubeSection from './YouTubeSection';
 import BooksSection from './BooksSection';
 import WritingSection from './WritingSection';
+import HandNotes from './HandNotes';
 import LetterSection from './LetterSection';
 
 const HERO_EASE = [0.22, 1, 0.36, 1];
@@ -1034,6 +1035,7 @@ const Main = ({ theme }) => {
       <WritingSection />
 
       <LetterSection />
+      <HandNotes />
     </main>
   );
 };
