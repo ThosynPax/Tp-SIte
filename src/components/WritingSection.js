@@ -113,7 +113,7 @@ const WritingSection = () => {
         }
         .tp-writing-inner {
           width: 100%;
-          max-width: 1080px;
+          max-width: 1200px;
           margin: 0 auto;
         }
         .tp-writing-top {

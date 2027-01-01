@@ -118,18 +118,10 @@ const Main = ({ theme }) => {
     description: 'Trained over 5,000 people across Africa, from complete beginners to working professionals, in product thinking, tech careers, and building real things.',
   });
 
-  const addRef = (url) => {
-    return url.includes("?")
-      ? `${url}&ref=thosynpax.com`
-      : `${url}?ref=thosynpax.com`;
-  };
-
-  const imageSrc = theme?.toLowerCase() === 'dark' ? '/tp-black.png' : '/tp-light.png';
   const pasteLogoSrc =
     theme?.toLowerCase() === 'dark'
       ? '/paste-logo-white-32d22a11.png'
       : '/paste-logo-black-1ce179e3.png';
-  const [imgLoaded, setImgLoaded] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const threeCardsRef = useRef(null);
   const introRef = useRef(null);
@@ -218,14 +210,6 @@ const Main = ({ theme }) => {
 
 
 
-  // Preload both variants so they're cached regardless of theme
-  useEffect(() => {
-    ['/tp-black.png', '/tp-light.png'].forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
-  }, []);
-
   const scrollToIntro = () => {
     const el = document.getElementById('homepage-intro');
     if (el) {
@@ -236,10 +220,6 @@ const Main = ({ theme }) => {
   return (
     <main className="site-body" style={{ marginTop: 0, paddingTop: 0 }}>
       <style>{`
-        @keyframes skeletonPulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.4; }
-        }
         .tp-split-hero {
           display: grid;
           grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
@@ -421,7 +401,7 @@ const Main = ({ theme }) => {
           width: 100%;
           max-width: 1240px;
           margin: 0 auto;
-          padding: 28px 20px 56px;
+          padding: 112px 20px 56px;
           box-sizing: border-box;
           font-family: 'Space Mono', monospace;
           color: var(--leaf-fg);
@@ -476,12 +456,16 @@ const Main = ({ theme }) => {
           color: var(--leaf-mut);
           margin: 0;
         }
-        .tp-three-card-arrow {
+        .tp-three-cards-section .tp-three-card-arrow {
           position: absolute;
           right: 20px;
           top: 22px;
           font-size: 18px;
-          color: var(--leaf-mut);
+          color: #d9532c;
+        }
+        .tp-three-cards-section .tp-three-card-link:hover .tp-three-card-arrow,
+        .tp-three-cards-section .tp-three-card-link:focus-visible .tp-three-card-arrow {
+          color: #d9532c;
         }
         .tp-leaf-stage {
           position: absolute;
@@ -567,19 +551,20 @@ const Main = ({ theme }) => {
           font-family: 'Space Mono', monospace;
           line-height: 1;
         }
-        .tp-leaf-pill.solid {
-          background: #0b0b0b;
-          color: #ffffff;
-          border-color: #555555;
+        .tp-three-cards-section .tp-leaf-pill.solid {
+          background: #d9532c;
+          color: #111111;
+          border-color: #d9532c;
         }
-        .tp-leaf-pill.line {
-          background: var(--leaf-card);
-          color: var(--leaf-fg);
+        .tp-three-cards-section .tp-leaf-pill.line {
+          background: #474d2b;
+          color: #f4f1e4;
+          border-color: #474d2b;
         }
-        .tp-leaf-pill.pale {
-          background: #d4d4d8;
-          color: #0a0a0a;
-          border-color: #d4d4d8;
+        .tp-three-cards-section .tp-leaf-pill.pale {
+          background: #eee9dc;
+          color: #111111;
+          border-color: #eee9dc;
         }
         .tp-leaf-rows {
           position: absolute;
@@ -610,17 +595,17 @@ const Main = ({ theme }) => {
           flex: 1;
           min-width: 0;
         }
-        .tp-leaf-row-arrow {
+        .tp-three-cards-section .tp-leaf-row-arrow {
           flex: none;
           margin-left: auto;
           font-size: 18px;
           line-height: 1;
-          color: var(--leaf-mut);
+          color: #d9532c;
           transition: color 0.2s ease;
         }
-        .tp-leaf-row:hover .tp-leaf-row-arrow,
-        .tp-leaf-row:focus-visible .tp-leaf-row-arrow {
-          color: var(--leaf-fg);
+        .tp-three-cards-section .tp-leaf-row:hover .tp-leaf-row-arrow,
+        .tp-three-cards-section .tp-leaf-row:focus-visible .tp-leaf-row-arrow {
+          color: #d9532c;
         }
         .tp-leaf-logo {
           width: 92px;
@@ -686,7 +671,7 @@ const Main = ({ theme }) => {
         }
         @media (max-width: 600px) {
           .tp-three-cards-section {
-            padding: 16px 16px 32px;
+            padding: 64px 16px 32px;
           }
           .tp-three-card-mid .tp-leaf-stage {
             top: 50px;
@@ -715,173 +700,6 @@ const Main = ({ theme }) => {
         @container (max-width: 250px) {
           .tp-leaf-stage {
             transform: scale(0.68);
-          }
-        }
-        .wrapper { 
-          padding: 0; 
-          font-family: 'Space Mono', monospace;
-        }
-        .content-section { margin-bottom: 2rem; }
-        .brief-content { margin-bottom: 2.5rem; }
-        h2.roles-grid { 
-          font-family: 'Space Mono', monospace;
-          font-size: clamp(1.45rem, 2.5vw, 1.9rem); 
-          margin-bottom: 1rem; 
-          font-weight: 700; 
-          line-height: 1.25;
-          letter-spacing: -0.02em;
-          color: var(--header-color);
-        }
-        .tp-section-label {
-          display: inline-block;
-          font-family: 'Space Mono', monospace;
-          font-size: 0.85rem;
-          font-weight: 400;
-          color: var(--link-color);
-          letter-spacing: 0.04em;
-          margin-bottom: 0.6rem;
-        }
-        .intro-title { 
-          font-family: 'Space Mono', monospace;
-          font-size: clamp(1.75rem, 3.2vw, 2.4rem); 
-          font-weight: 700; 
-          margin-bottom: 0.75rem;
-          line-height: 1.2;
-          letter-spacing: -0.02em;
-          color: var(--header-color);
-        }
-        .tp-pill-btn {
-          display: inline-block;
-          background-color: var(--text-color);
-          color: var(--bg-color);
-          padding: 0.8rem 2rem;
-          border-radius: 40px;
-          font-family: 'Space Mono', monospace;
-          font-size: 0.95rem;
-          text-decoration: none;
-          font-weight: 600;
-          transition: opacity 0.2s ease;
-        }
-        .tp-pill-btn:hover {
-          opacity: 0.82;
-        }
-        .tp-polaroid-frame {
-          background: var(--bg-color);
-          border: 3px solid var(--text-color);
-          border-radius: 12px;
-          padding: 12px;
-          box-shadow: 5px 5px 0px var(--text-color), 0 20px 40px rgba(0, 0, 0, 0.15);
-          transform: rotate(1.5deg);
-        }
-        .tp-polaroid-frame img {
-          border-radius: 6px;
-        }
-        .intro p {
-          font-size: 1.1rem;
-          line-height: 1.6;
-          margin-bottom: 0;
-        }
-        ul { 
-          margin: 0.5rem 0 0 0;
-          padding-left: 1rem;
-        }
-        ul li { 
-          margin-bottom: 0.8rem; 
-          line-height: 1.6; 
-          font-size: 1.05rem;
-          padding: 0;
-          color: var(--text-color);
-        }
-        .styled-p, .contact-links p {
-          line-height: 1.6;
-          font-size: 1.05rem;
-          color: var(--text-color);
-          margin-bottom: 0.8rem;
-        }
-        .brand-link {
-          color: var(--link-color);
-          font-weight: 500;
-          text-decoration: underline;
-          text-underline-offset: 3px;
-        }
-        .brand-link:hover {
-          color: var(--text-color);
-          text-decoration: underline;
-        }
-
-
-
-        .pocit-quote {
-          margin: 1.25rem 0 0 0;
-          padding: 0.35rem 0 0.35rem 1rem;
-          border-left: 2px solid var(--link-color);
-        }
-        .pocit-quote p {
-          font-family: 'Space Mono', monospace;
-          font-size: 0.92rem;
-          line-height: 1.5;
-          color: var(--text-color);
-          margin: 0 0 0.3rem 0;
-          font-style: italic;
-        }
-        .pocit-quote cite {
-          display: block;
-          font-family: 'Space Mono', monospace;
-          font-size: 0.82rem;
-          color: var(--brief-text);
-          font-style: normal;
-        }
-        
-        @media (max-width: 768px) {
-          h2.roles-grid { 
-            font-size: 1.5rem; 
-            margin-bottom: 0.8rem;
-          }
-          .intro-title { 
-            font-size: 1.7rem; 
-            margin-bottom: 0.6rem;
-          }
-          .intro p {
-            font-size: 1.05rem;
-          }
-          ul li { 
-            font-size: 1rem;
-            margin-bottom: 0.7rem;
-            line-height: 1.5;
-          }
-
-          .wrapper { 
-            padding: 0.8rem; 
-          }
-          .brief-content { 
-            margin-bottom: 2rem; 
-          }
-          .full-width-black {
-            margin-top: 0;
-          }
-          ul {
-            padding-left: 0.8rem;
-          }
-        }
-        
-        @media (max-width: 480px) {
-          .intro-title { 
-            font-size: 1.5rem; 
-          }
-          h2.roles-grid { 
-            font-size: 1.3rem; 
-          }
-          .topic-title-text {
-            font-size: 0.98rem;
-          }
-          .wrapper { 
-            padding: 0.6rem; 
-          }
-          .brief-content { 
-            margin-bottom: 1.8rem; 
-          }
-          ul li { 
-            margin-bottom: 0.6rem;
           }
         }
       `}</style>
@@ -1216,167 +1034,7 @@ const Main = ({ theme }) => {
       <WritingSection />
 
       <LetterSection />
-
-      <div className="wrapper" style={{ paddingTop: '3.5rem' }}>
-        <div className="full-width-black">
-          <div className="black-section" style={{ background: 'transparent' }}>
-            <section className="content-section container" style={{ maxWidth: "760px", margin: "0 auto", textAlign: "left" }}>
-
-              {/* PROFILE PICTURE */}
-              <div className="tp-polaroid-frame" style={{ marginTop: "3rem", textAlign: "center", marginBottom: "2.5rem" }}>
-                {/* Skeleton shown while image loads */}
-                {!imgLoaded && (
-                  <div
-                    style={{
-                      width: "100%",
-                      aspectRatio: "16/9",
-                      background: theme?.toLowerCase() === 'dark'
-                        ? "rgba(255,255,255,0.05)"
-                        : "rgba(0,0,0,0.06)",
-                      borderRadius: "8px",
-                      animation: "skeletonPulse 1.5s ease-in-out infinite",
-                    }}
-                  />
-                )}
-                <img src={imageSrc}
-                  alt="Thosyn Pax"
-                  fetchpriority="high"
-                  loading="eager"
-                  onLoad={() => setImgLoaded(true)}
-                  style={{
-                    display: imgLoaded ? "inline-block" : "none",
-                    width: "100%",
-                    maxWidth: "100%",
-                    opacity: imgLoaded ? 1 : 0,
-                    transition: "opacity 0.4s ease",
-                  }}
-                />
-              </div>
-
-              {/* TEACHING & FACILITATION */}
-              <div style={{ marginTop: "3.5rem" }}>
-                <span className="tp-section-label">&#123; Teaching &amp; Facilitation &#125;</span>
-                <h2 className="roles-grid">Teaching & Facilitation</h2>
-                <p className="styled-p" style={{ marginTop: "0.75rem" }}>
-                  I have been teaching practical tech skills since 2022. What I care about is making sure people leave the room with actionable capability—not just theory. Whether working with founders, engineering teams, or students, my sessions focus on practical execution, clarity, and sustainable technical decisions.
-                </p>
-                <p className="styled-p" style={{ marginTop: "1rem" }}>
-                  Available for guest lectures, workshops, developer community talks, and corporate training. Reach out at <a href="mailto:thosynpax@gmail.com?subject=Teaching%20%26%20Facilitation%20Inquiry" className="brand-link">thosynpax@gmail.com</a> or <a href="mailto:me@thosynpax.com?subject=Teaching%20%26%20Facilitation%20Inquiry" className="brand-link">me@thosynpax.com</a>.
-                </p>
-              </div>
-
-              {/* RECENT ROLES & IMPACT */}
-              <div style={{ marginTop: "4rem" }}>
-                <span className="tp-section-label">&#123; Recent Roles &amp; Impact &#125;</span>
-                <h2 className="roles-grid">Recent Roles & Impact</h2>
-                <ul>
-                  <li>
-                    Since 2022, over 5,000 people, from complete beginners to working professionals, have gone through my teaching programmes, learning product thinking, practical tech skills, and how to build careers that travel.
-                  </li>
-                  <li>
-                    I founded <a href={addRef("https://www.withpaste.com/")} target="_blank" rel="noopener noreferrer" className="brand-link">PASTE</a>, an applied tech education ecosystem where people learn by building, collaborating, and shipping real-world products. It is where my work on the Business of Learning lives.
-                  </li>
-                  <li>
-                    I lead <a href={addRef("https://afribreath.com")} target="_blank" rel="noopener noreferrer" className="brand-link">Afribreath</a>, a global digital infrastructure firm powering the digital frontier. We provision high-scale IT services, systems analysis, and elite talent pipelines for international partners.
-                  </li>
-                  <li>
-                    I run <Link to="/lab" className="brand-link">The Product Lab</Link>, our product studio, where I design and build practical tools and learning products for PASTE and other founders.
-                  </li>
-                  <li>
-                    I co-founded <a href={addRef("https://www.inmail.ng/")} target="_blank" rel="noopener noreferrer" className="brand-link">InFlect Innovations</a> to support new tech ideas.
-                  </li>
-                  <li>
-                    Freelancer and operator since 2015, transitioning from running a digital agency into full-time product architecture and tech education.
-                  </li>
-                </ul>
-              </div>
-
-              {/* THE LAB */}
-              <div style={{ marginTop: "4rem" }}>
-                <span className="tp-section-label">&#123; The Lab &#125;</span>
-                <h2 className="roles-grid">The Lab</h2>
-
-                <p className="styled-p" style={{ marginTop: "1rem" }}>
-                  Welcome to <strong>The Product Lab</strong>. I'm documenting the journey of building learning products, high-scale tech systems and global careers: the Business of Learning, in public.
-                </p>
-                <p className="styled-p" style={{ marginTop: "1rem" }}>
-                  Through The Product Lab, I'm studying venture capital and exploring how early-stage founders turn customer evidence into a case for funding.
-                </p>
-                <p style={{ marginTop: "1.5rem" }}>
-                  <Link to="/lab" className="tp-pill-btn">Enter The Lab →</Link>
-                </p>
-              </div>
-
-              {/* WRITING */}
-              <div className="brief-content" id="writing">
-                <span className="tp-section-label">&#123; Writing &#125;</span>
-                <h2 className="roles-grid">Writing</h2>
-
-                <p className="styled-p">
-                  I write under <a href="https://trail.thosynpax.com/?ref=thosynpax.com" target="_blank" rel="noopener noreferrer" className="brand-link">Pax Trail</a>, sharing my thoughts and perspectives.
-                </p>
-                <p className="styled-p" style={{ marginTop: "1rem" }}>
-                  I also write <a href="https://trail.thosynpax.com/categories/Letter-from-Pax/" target="_blank" rel="noopener noreferrer" className="brand-link">Letters from Pax</a> once a month, sharing what I'm working on and figuring out as I go.
-                </p>
-                <p className="styled-p" style={{ marginTop: "1rem" }}>
-                  The <a href="https://thosynpax.com/unstill-soul" target="_blank" rel="noopener noreferrer" className="brand-link">Unstill Soul 🌿</a> is where I write down the thoughts that come to me at random.
-                </p>
-              </div>
-
-              {/* PUBLICATIONS */}
-              <div className="brief-content">
-                <span className="tp-section-label">&#123; Publications &#125;</span>
-                <h2 className="roles-grid">Publications</h2>
-
-                <ul>
-                  <li>
-                    “Tech Jobstorming: How to Build a Professional Network in the Tech Industry”, published on <a href={addRef("https://peopleofcolorintech.com/articles/tech-jobstorming-how-to-build-a-professional-network-in-the-tech-industry/")} target="_blank" rel="noopener noreferrer" className="brand-link">POCIT (People of Color in Tech)</a>.
-                  </li>
-                  <li>
-                    “Adapting to the Rise of No-Code Platforms in Nigeria”, published on <a href={addRef("https://medium.com/design-bootcamp/adapting-to-the-rise-of-no-code-platforms-in-nigeria-2cfb51dd7409")} target="_blank" rel="noopener noreferrer" className="brand-link">Design Bootcamp</a>.
-                  </li>
-                  <li>
-                    “Tech Jobstorming: Navigating the Job Market and Finding Job Opportunities in Tech”, published on <a href={addRef("https://medium.com/design-bootcamp/tech-jobstorming-navigating-the-job-market-and-finding-job-opportunities-in-tech-30f6339fb155")} target="_blank" rel="noopener noreferrer" className="brand-link">Design Bootcamp</a>.
-                  </li>
-                  <li>
-                    “Comprehensive Software Development Learning Roadmap”, published on <a href={addRef("https://medium.com/design-bootcamp/comprehensive-software-development-learning-roadmap-47347a8b978b")} target="_blank" rel="noopener noreferrer" className="brand-link">Design Bootcamp</a>.
-                  </li>
-                </ul>
-              </div>
-
-              {/* MISC */}
-              <div className="brief-content">
-                <span className="tp-section-label">&#123; Misc &#125;</span>
-                <h2 className="roles-grid">Misc</h2>
-
-                <ul>
-                  <li>
-                    I'm fascinated by languages; currently learning French with plans to pick up Spanish next.
-                  </li>
-                  <li>
-                    A few of my favorite sitcoms to rewatch include The Marvelous Mrs. Maisel, The Fresh Prince, Abbott Elementary, Georgie & Mandy's First Marriage, and A Different World (1987).
-                  </li>
-                </ul>
-              </div>
-
-              {/* CONTACT */}
-              <div className="brief-content" id="contact">
-                <span className="tp-section-label">&#123; Contact &#125;</span>
-                <h2 className="roles-grid">Contact</h2>
-
-                <p className="styled-p">
-                  <strong>For teaching, guest lecturing, or workshop facilitation:</strong> please email <a href="mailto:thosynpax@gmail.com?subject=Teaching%20%26%20Facilitation%20Inquiry" className="brand-link">thosynpax@gmail.com</a> or <a href="mailto:me@thosynpax.com?subject=Teaching%20%26%20Facilitation%20Inquiry" className="brand-link">me@thosynpax.com</a>.
-                </p>
-                <p className="styled-p">
-                  <strong>For product architecture, publications, or advisory:</strong> please email <a href="mailto:me@thosynpax.com" className="brand-link">me@thosynpax.com</a>.
-                </p>
-              </div>
-
-            </section>
-          </div>
-        </div>
-      </div >
-    </main >
+    </main>
   );
 };
 
