@@ -28,7 +28,6 @@ describe('Homepage hero, header, and standalone pages', () => {
       'Build',
       'Learn',
       'Product Lab',
-      'Writing',
       'About',
       'Contact',
     ]);
@@ -40,8 +39,9 @@ describe('Homepage hero, header, and standalone pages', () => {
     expect(learnLink).toHaveAttribute('href', 'https://www.withpaste.com/');
     expect(learnLink).toHaveAttribute('target', '_blank');
 
-    expect(screen.getByRole('link', { name: 'Product Lab' })).toHaveAttribute('href', '/lab');
-    expect(screen.getByRole('link', { name: 'Writing' })).toHaveAttribute('href', '/writing');
+    const productLabLink = screen.getByRole('link', { name: 'Product Lab' });
+    expect(productLabLink).toHaveAttribute('href', '/lab');
+    expect(productLabLink).toHaveAttribute('target', '_blank');
     expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
     expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact');
   });
@@ -63,7 +63,6 @@ describe('Homepage hero, header, and standalone pages', () => {
       'Build',
       'Learn',
       'Product Lab',
-      'Writing',
       'About',
       'Contact',
     ]);

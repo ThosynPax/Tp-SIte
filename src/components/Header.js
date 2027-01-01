@@ -9,8 +9,7 @@ const Header = () => {
   const navLinks = [
     { name: 'Build', path: '/work' },
     { name: 'Learn', href: 'https://www.withpaste.com/', external: true },
-    { name: 'Product Lab', path: '/lab' },
-    { name: 'Writing', path: '/writing' },
+    { name: 'Product Lab', href: '/lab', external: true },
     { name: 'About', path: '/about' },
     { name: 'Contact', path: '/contact' },
   ];
