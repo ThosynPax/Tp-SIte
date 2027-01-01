@@ -189,106 +189,75 @@ const WritingSection = () => {
         }
         .tp-writing-card {
           position: relative;
-          flex: 0 0 calc((100% - 36px) / 3.22);
-          aspect-ratio: 0.95;
-          border-radius: 14px;
+          flex: none;
+          width: 340px;
+          height: 372px;
+          border-radius: 6px;
+          padding: 26px;
+          box-sizing: border-box;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          text-align: left;
           overflow: hidden;
           border: none;
+          box-shadow: none;
           scroll-snap-align: start;
           text-decoration: none;
-          display: block;
-          box-sizing: border-box;
           transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .tp-writing-card:hover {
           transform: translateY(-5px);
         }
-        .tp-writing-palette-0 {
-          background: linear-gradient(140deg, #e0c3fc 0%, #8ec5fc 55%, #6ee7e7 100%);
+        .tp-writing-card.no-motion {
+          transition: none;
         }
-        .tp-writing-palette-1 {
-          background: linear-gradient(140deg, #ffd6c9 0%, #fbc2eb 50%, #a6c1ee 100%);
+        .tp-writing-card.no-motion:hover {
+          transform: none;
         }
-        .tp-writing-palette-2 {
-          background: linear-gradient(140deg, #4f7cff 0%, #7c3aed 55%, #c084fc 100%);
+        .tp-writing-poster-0 {
+          background: #eee9dc;
+          color: #111111;
         }
-        .tp-writing-palette-3 {
-          background: linear-gradient(140deg, #6ee7b7 0%, #38bdf8 52%, #2563eb 100%);
+        .tp-writing-poster-1 {
+          background: #474d2b;
+          color: #f4f1e4;
         }
-        .tp-writing-sphere {
-          position: absolute;
-          border-radius: 999px;
-          pointer-events: none;
-        }
-        .tp-writing-sphere-lg {
-          width: 68%;
-          aspect-ratio: 1;
-          top: -12%;
-          right: -10%;
-          background: radial-gradient(
-            circle at 32% 28%,
-            rgba(255, 255, 255, 0.92) 0%,
-            rgba(255, 255, 255, 0.35) 36%,
-            rgba(255, 255, 255, 0.06) 70%,
-            transparent 100%
-          );
-          box-shadow: inset -10px -16px 32px rgba(0, 0, 0, 0.14);
-        }
-        .tp-writing-sphere-sm {
-          width: 28%;
-          aspect-ratio: 1;
-          top: 22%;
-          left: 10%;
-          background: radial-gradient(
-            circle at 35% 30%,
-            rgba(255, 255, 255, 0.95) 0%,
-            rgba(255, 255, 255, 0.32) 45%,
-            rgba(255, 255, 255, 0.04) 80%,
-            transparent 100%
-          );
-          box-shadow: inset -4px -8px 16px rgba(0, 0, 0, 0.12);
-        }
-        .tp-writing-glass {
-          position: absolute;
-          left: 10px;
-          right: 10px;
-          bottom: 10px;
-          background: rgba(255, 255, 255, 0.78);
-          backdrop-filter: blur(18px);
-          -webkit-backdrop-filter: blur(18px);
-          border-radius: 10px;
-          padding: 14px 14px 15px;
-          text-align: center;
-          box-sizing: border-box;
+        .tp-writing-poster-2 {
+          background: #d9532c;
+          color: #111111;
         }
         .tp-writing-date {
           font-family: 'Space Mono', monospace;
-          font-size: 11px;
+          font-size: 12px;
+          font-weight: 400;
           line-height: 1.3;
-          color: #52525b;
-          margin: 0 0 6px 0;
+          color: inherit;
+          margin: 0;
         }
         .tp-writing-title {
           font-family: 'Space Grotesk', sans-serif !important;
-          font-size: 16px;
+          font-size: 52px;
           font-weight: 600 !important;
-          line-height: 1.25;
-          color: #0a0a0a;
-          margin: 0 0 6px 0;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-        }
-        .tp-writing-excerpt {
-          font-family: 'Space Mono', monospace;
-          font-size: 11.5px;
-          line-height: 1.45;
-          color: #3f3f46;
-          margin: 0;
+          line-height: 0.98;
+          letter-spacing: -0.045em;
+          color: inherit;
+          margin: 26px 0 0 0;
+          max-width: 100%;
+          overflow-wrap: break-word;
+          word-break: break-word;
           display: -webkit-box;
-          -webkit-line-clamp: 2;
+          -webkit-line-clamp: 4;
           -webkit-box-orient: vertical;
           overflow: hidden;
+        }
+        .tp-writing-read {
+          margin-top: auto;
+          font-family: 'Space Mono', monospace;
+          font-size: 13px;
+          font-weight: 700;
+          line-height: 1.2;
+          color: inherit;
         }
         .tp-writing-footer {
           display: flex;
@@ -313,12 +282,14 @@ const WritingSection = () => {
           background: #ffffff;
           color: #050505;
         }
-        .tp-writing-palette-0 { --s1: #c9a8ff; --s2: #6d4cff; --s3: #ffd9a0; }
-        .tp-writing-palette-1 { --s1: #ffc0a0; --s2: #ff8a5a; --s3: #ffd9c0; }
-        .tp-writing-palette-2 { --s1: #8a3cf0; --s2: #c02bd6; --s3: #ffc24a; }
-        .tp-writing-palette-3 { --s1: #4a8cff; --s2: #2a5bd7; --s3: #2fd0b0; }
-        .tp-writing-sphere-lg { width: 52%; top: 11%; left: 24%; right: auto; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95), var(--s1) 32%, var(--s2) 66%, var(--s3) 100%); box-shadow: 0 30px 60px rgba(0,0,0,.18); }
-        .tp-writing-sphere-sm { width: 10%; top: 18%; left: 14%; background: radial-gradient(circle at 30% 30%, #fff, var(--s2)); box-shadow: none; }
+        @media (prefers-reduced-motion: reduce) {
+          .tp-writing-card {
+            transition: none;
+          }
+          .tp-writing-card:hover {
+            transform: none;
+          }
+        }
         @media (max-width: 600px) {
           .tp-writing-section {
             padding: 56px 16px 68px;
@@ -336,8 +307,11 @@ const WritingSection = () => {
             gap: 14px;
           }
           .tp-writing-card {
-            flex: 0 0 82%;
-            aspect-ratio: 0.85;
+            width: min(300px, 82vw);
+            height: 350px;
+          }
+          .tp-writing-title {
+            font-size: 46px;
           }
           .tp-writing-footer {
             margin-top: 26px;
@@ -354,7 +328,7 @@ const WritingSection = () => {
         <div className="tp-writing-top">
           <h2 className="tp-writing-headline">
             Notes from Pax Trail.
-            <span className="tp-writing-headline-sub">Latest first.</span>
+            <span className="tp-writing-headline-sub">New notes, always.</span>
           </h2>
 
           {posts.length > 0 && (
@@ -387,15 +361,11 @@ const WritingSection = () => {
                 href={post.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`tp-writing-card tp-writing-palette-${idx % 4}`}
+                className={`tp-writing-card tp-writing-poster-${idx % 3}${shouldReduceMotion ? ' no-motion' : ''}`}
               >
-                <span className="tp-writing-sphere tp-writing-sphere-lg" aria-hidden="true" />
-                <span className="tp-writing-sphere tp-writing-sphere-sm" aria-hidden="true" />
-                <div className="tp-writing-glass">
-                  <p className="tp-writing-date">{formatCardDate(post.date)}</p>
-                  <h3 className="tp-writing-title">{post.title}</h3>
-                  {post.excerpt && <p className="tp-writing-excerpt">{post.excerpt}</p>}
-                </div>
+                <p className="tp-writing-date">{formatCardDate(post.date)}</p>
+                <h3 className="tp-writing-title">{post.title}</h3>
+                <span className="tp-writing-read">Read →</span>
               </a>
             ))}
           </div>

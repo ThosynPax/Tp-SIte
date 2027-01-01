@@ -137,7 +137,6 @@ const LabContact = () => {
                       <option value="Podcast Guest Appearance">Podcast Guest Appearance</option>
                       <option value="Sponsorship and Advertising">Sponsorship and Advertising</option>
                       <option value="Strategic Partnership">Strategic Partnership</option>
-                      <option value="Cre8fast Project Enquiry">Cre8fast Project Enquiry</option>
                       <option value="PASTE Corporate Training">PASTE Corporate Training</option>
                       <option value="General Enquiry">General Enquiry</option>
                     </select>
